@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/common.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Broker NBO · NeoBankOnline</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estiloBrokerNBO.css">
+  <script src="js/brokerNBO.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="inicio.html"><div class="logo-icon">🏦</div> NBO</a>
+  <nav class="nav">
+    <a href="inicio.html" class="active">Inicio</a>
+    <a href="pagos.html">Pagos</a>
+    <a href="contratar.html">Contratar</a>
+    <a href="ayuda.html">Ayuda</a>
+  </nav>
+  <div class="search-bar">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="¿Cómo podemos ayudarte?">
+  </div>
+  <button class="search-btn">Buscar</button>
+  <div class="topbar-icons">
+    <button class="icon-btn">🔔<span class="notif-dot"></span></button>
+    <button class="icon-btn">👤</button>
+    <button class="icon-btn">↪</button>
+  </div>
+</header>
+
+<div class="page">
+
+  <p class="page-title">Broker NBO</p>
+  <p class="page-sub">Cuenta de valores · Invierte en bolsa</p>
+
+  <div class="banner">
+    <div class="banner-left">
+      <div class="banner-label">Valor total de cartera</div>
+      <div class="banner-amount">12.430,80 €</div>
+      <div class="banner-sub">Invertido: 10.500,00 € · Ganancia: +1.930,80 €</div>
+    </div>
+    <div class="banner-right">
+      <div class="banner-stat">
+        <div class="bs-label">Rentabilidad total</div>
+        <div class="bs-val green">+18,39%</div>
+      </div>
+      <div class="banner-stat">
+        <div class="bs-label">Hoy</div>
+        <div class="bs-val green">+124,50 €</div>
+      </div>
+      <div class="banner-stat">
+        <div class="bs-label">Efectivo disponible</div>
+        <div class="bs-val">850,00 €</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="act-btn primary" onclick="openModal('comprar')">📈 Comprar</button>
+    <button class="act-btn" onclick="openModal('vender')">📉 Vender</button>
+    <button class="act-btn" onclick="toast('Abriendo transferencia de efectivo...')">💶 Ingresar efectivo</button>
+    <button class="act-btn" onclick="toast('Descargando informe de cartera...')">📄 Informe</button>
+    <button class="act-btn" onclick="toast('Abriendo alertas de precios...')">🔔 Alertas</button>
+  </div>
+
+  <div class="three-col">
+    <div class="stat-card">
+      <div class="sc-label">Mejor posición</div>
+      <div class="sc-val">NVIDIA</div>
+      <div class="sc-sub">+41,2% desde compra</div>
+      <span class="sc-badge green">▲ +41,2%</span>
+    </div>
+    <div class="stat-card">
+      <div class="sc-label">Peor posición</div>
+      <div class="sc-val">Inditex</div>
+      <div class="sc-sub">−4,8% desde compra</div>
+      <span class="sc-badge red">▼ −4,8%</span>
+    </div>
+    <div class="stat-card">
+      <div class="sc-label">Dividendos recibidos</div>
+      <div class="sc-val">214,30 €</div>
+      <div class="sc-sub">Este año 2025</div>
+      <span class="sc-badge blue">💰 4 pagos</span>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="stat-card">
+      <div class="sc-label">Evolución de cartera (últimos 8 meses)</div>
+      <div class="mini-bars" id="bars-broker"></div>
+      <div class="mini-labels">
+        <span>Oct</span><span>Nov</span><span>Dic</span><span>Ene</span>
+        <span>Feb</span><span>Mar</span><span>Abr</span><span>May</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-label">Distribución de cartera</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px;">
+            <span>Tecnología</span><span style="color:var(--accent);">42%</span>
+          </div>
+          <div style="height:7px;border-radius:50px;background:var(--gray-border);overflow:hidden;">
+            <div style="width:42%;height:100%;background:var(--accent);border-radius:50px;"></div>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px;">
+            <span>Moda / Retail</span><span style="color:var(--orange);">28%</span>
+          </div>
+          <div style="height:7px;border-radius:50px;background:var(--gray-border);overflow:hidden;">
+            <div style="width:28%;height:100%;background:var(--orange);border-radius:50px;"></div>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px;">
+            <span>Energía</span><span style="color:var(--green);">18%</span>
+          </div>
+          <div style="height:7px;border-radius:50px;background:var(--gray-border);overflow:hidden;">
+            <div style="width:18%;height:100%;background:var(--green);border-radius:50px;"></div>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px;">
+            <span>Efectivo</span><span style="color:var(--gray-text);">12%</span>
+          </div>
+          <div style="height:7px;border-radius:50px;background:var(--gray-border);overflow:hidden;">
+            <div style="width:12%;height:100%;background:var(--gray-text);border-radius:50px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <span class="panel-title">Mis posiciones</span>
+      <button class="panel-action" onclick="toast('Actualizando precios...')">🔄 Actualizar</button>
+    </div>
+
+    <div class="pos-row">
+      <div class="pos-icon">NV</div>
+      <div class="pos-info">
+        <div class="pos-name">NVIDIA Corporation</div>
+        <div class="pos-ticker">NVDA · 8 acciones · Precio medio: 480,00 €</div>
+      </div>
+      <div class="pos-right">
+        <div class="pos-val">4.960,00 €</div>
+        <div class="pos-change up">▲ +41,2% · +1.424 €</div>
+      </div>
+    </div>
+
+    <div class="pos-row">
+      <div class="pos-icon">AP</div>
+      <div class="pos-info">
+        <div class="pos-name">Apple Inc.</div>
+        <div class="pos-ticker">AAPL · 15 acciones · Precio medio: 172,00 €</div>
+      </div>
+      <div class="pos-right">
+        <div class="pos-val">2.940,00 €</div>
+        <div class="pos-change up">▲ +14,0% · +360 €</div>
+      </div>
+    </div>
+
+    <div class="pos-row">
+      <div class="pos-icon">IT</div>
+      <div class="pos-info">
+        <div class="pos-name">Inditex</div>
+        <div class="pos-ticker">ITX · 50 acciones · Precio medio: 42,00 €</div>
+      </div>
+      <div class="pos-right">
+        <div class="pos-val">1.995,00 €</div>
+        <div class="pos-change down">▼ −4,8% · −101 €</div>
+      </div>
+    </div>
+
+    <div class="pos-row">
+      <div class="pos-icon">IB</div>
+      <div class="pos-info">
+        <div class="pos-name">Iberdrola</div>
+        <div class="pos-ticker">IBE · 200 acciones · Precio medio: 10,50 €</div>
+      </div>
+      <div class="pos-right">
+        <div class="pos-val">2.240,00 €</div>
+        <div class="pos-change up">▲ +6,7% · +140 €</div>
+      </div>
+    </div>
+
+    <div class="pos-row">
+      <div class="pos-icon">MS</div>
+      <div class="pos-info">
+        <div class="pos-name">Microsoft Corporation</div>
+        <div class="pos-ticker">MSFT · 3 acciones · Precio medio: 395,00 €</div>
+      </div>
+      <div class="pos-right">
+        <div class="pos-val">1.296,00 €</div>
+        <div class="pos-change up">▲ +9,4% · +111 €</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <span class="panel-title">Últimas operaciones</span>
+      <button class="panel-action" onclick="toast('Cargando historial completo...')">Ver todo</button>
+    </div>
+
+    <div class="op-row">
+      <span class="op-badge compra">COMPRA</span>
+      <div class="op-info">
+        <div class="op-name">NVIDIA Corporation (NVDA)</div>
+        <div class="op-sub">2 acciones · 480,00 € / acción · 05 may 2025</div>
+      </div>
+      <span class="op-amount compra">−960,00 €</span>
+    </div>
+
+    <div class="op-row">
+      <span class="op-badge divid">DIVIDENDO</span>
+      <div class="op-info">
+        <div class="op-name">Apple Inc. (AAPL)</div>
+        <div class="op-sub">Dividendo trimestral · 28 abr 2025</div>
+      </div>
+      <span class="op-amount divid">+29,40 €</span>
+    </div>
+
+    <div class="op-row">
+      <span class="op-badge venta">VENTA</span>
+      <div class="op-info">
+        <div class="op-name">Telefónica (TEF)</div>
+        <div class="op-sub">100 acciones · 4,10 € / acción · 15 abr 2025</div>
+      </div>
+      <span class="op-amount venta">+410,00 €</span>
+    </div>
+
+    <div class="op-row">
+      <span class="op-badge compra">COMPRA</span>
+      <div class="op-info">
+        <div class="op-name">Iberdrola (IBE)</div>
+        <div class="op-sub">100 acciones · 10,50 € / acción · 02 abr 2025</div>
+      </div>
+      <span class="op-amount compra">−1.050,00 €</span>
+    </div>
+
+    <div class="op-row">
+      <span class="op-badge divid">DIVIDENDO</span>
+      <div class="op-info">
+        <div class="op-name">Iberdrola (IBE)</div>
+        <div class="op-sub">Dividendo semestral · 20 mar 2025</div>
+      </div>
+      <span class="op-amount divid">+105,00 €</span>
+    </div>
+  </div>
+
+</div>
+
+<div class="modal-overlay" id="modal-comprar">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <div class="modal-head-title">📈 Comprar acciones</div>
+        <div class="modal-head-sub">Efectivo disponible: 850,00 €</div>
+      </div>
+      <button class="close-btn" onclick="closeModal('comprar')">✕</button>
+    </div>
+    <div class="field"><label>Empresa / Ticker</label><input type="text" placeholder="Ej: NVDA, AAPL, ITX..."></div>
+    <div class="field-row">
+      <div class="field"><label>Nº de acciones</label><input type="number" placeholder="1"></div>
+      <div class="field"><label>Tipo de orden</label>
+        <select><option>A mercado</option><option>Limitada</option><option>Stop</option></select>
+      </div>
+    </div>
+    <div class="field"><label>Precio límite (€) — opcional</label><input type="number" placeholder="0,00"></div>
+    <button class="submit-btn" onclick="closeModal('comprar');toast('Orden de compra enviada ✓')">Enviar orden de compra →</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-vender">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <div class="modal-head-title">📉 Vender acciones</div>
+        <div class="modal-head-sub">Selecciona una posición</div>
+      </div>
+      <button class="close-btn" onclick="closeModal('vender')">✕</button>
+    </div>
+    <div class="field"><label>Posición</label>
+      <select>
+        <option>NVIDIA (NVDA) — 8 acciones</option>
+        <option>Apple (AAPL) — 15 acciones</option>
+        <option>Inditex (ITX) — 50 acciones</option>
+        <option>Iberdrola (IBE) — 200 acciones</option>
+        <option>Microsoft (MSFT) — 3 acciones</option>
+      </select>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Nº de acciones</label><input type="number" placeholder="1"></div>
+      <div class="field"><label>Tipo de orden</label>
+        <select><option>A mercado</option><option>Limitada</option><option>Stop</option></select>
+      </div>
+    </div>
+    <div class="field"><label>Precio límite (€) — opcional</label><input type="number" placeholder="0,00"></div>
+    <button class="submit-btn" onclick="closeModal('vender');toast('Orden de venta enviada ✓')">Enviar orden de venta →</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+</body>
+</html>

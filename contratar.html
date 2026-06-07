@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/common.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contratar – NeoBankOnline</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estiloContratar.css">
+  <script src="js/contratar.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="inicio.html">
+    <div class="logo-icon">🏦</div>
+    NBO
+  </a>
+  <nav class="nav">
+    <a href="inicio.html">Inicio</a>
+    <a href="pagos.html">Pagos</a>
+    <a href="contratar.html" class="active">Contratar</a>
+    <a href="ayuda.html">Ayuda</a>
+  </nav>
+  <div class="search-bar">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="¿Cómo podemos ayudarte?">
+  </div>
+  <button class="search-btn">Buscar</button>
+  <div class="topbar-icons">
+    <button class="icon-btn">🔔<span class="notif-dot"></span></button>
+    <button class="icon-btn">👤</button>
+    <button class="icon-btn">↪</button>
+  </div>
+</header>
+
+<div class="page">
+
+  <div class="page-header">
+    <h1>Nuestros productos</h1>
+    <p>Elige lo que mejor se adapta a ti. Sin letra pequeña.</p>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="cuentas">Cuentas</button>
+      <button class="filter-btn" data-filter="tarjetas">Tarjetas</button>
+      <button class="filter-btn" data-filter="inversion">Inversión</button>
+      <button class="filter-btn" data-filter="seguros">Seguros</button>
+    </div>
+  </div>
+
+  <section class="product-section" data-category="cuentas">
+    <h2 class="section-label">Cuentas</h2>
+    <div class="product-grid">
+
+      <div class="prod-card featured">
+        <div class="prod-badge">Más popular</div>
+        <div class="prod-icon">🏠</div>
+        <div class="prod-name">Cuenta Nómina</div>
+        <div class="prod-tagline">Tu cuenta sin comisiones domiciliando la nómina</div>
+        <ul class="prod-features">
+          <li>✅ Sin comisiones con nómina ≥ 600 €</li>
+          <li>✅ Tarjeta débito gratuita</li>
+          <li>✅ Bizum incluido</li>
+          <li>✅ Hasta 5 % de cashback</li>
+        </ul>
+        <div class="prod-price">
+          <span class="price-main">0 €</span>
+          <span class="price-sub">/mes con nómina</span>
+        </div>
+        <button class="cta-btn">Abrir cuenta</button>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-icon">🍊</div>
+        <div class="prod-name">Cuenta NoCuenta</div>
+        <div class="prod-tagline">Flexibilidad total sin ningún requisito</div>
+        <ul class="prod-features">
+          <li>✅ Sin requisitos de nómina</li>
+          <li>✅ Apertura 100 % online</li>
+          <li>✅ Transferencias gratuitas</li>
+          <li>⚡ Disponible al instante</li>
+        </ul>
+        <div class="prod-price">
+          <span class="price-main">0 €</span>
+          <span class="price-sub">/mes siempre</span>
+        </div>
+        <button class="cta-btn">Abrir cuenta</button>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-icon">👶</div>
+        <div class="prod-name">Cuenta Joven</div>
+        <div class="prod-tagline">Diseñada para menores de 25 años</div>
+        <ul class="prod-features">
+          <li>✅ Cero comisiones siempre</li>
+          <li>✅ Tarjeta débito con diseño exclusivo</li>
+          <li>✅ Descuentos en ocio y cultura</li>
+          <li>✅ App con control de gastos</li>
+        </ul>
+        <div class="prod-price">
+          <span class="price-main">0 €</span>
+          <span class="price-sub">/mes hasta los 25</span>
+        </div>
+        <button class="cta-btn">Abrir cuenta</button>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="product-section" data-category="tarjetas">
+    <h2 class="section-label">Tarjetas</h2>
+    <div class="product-grid">
+
+      <div class="prod-card">
+        <div class="prod-icon">💳</div>
+        <div class="prod-name">Tarjeta Débito ON</div>
+        <div class="prod-tagline">Paga y retira sin coste en cualquier cajero</div>
+        <ul class="prod-features">
+          <li>✅ Sin cuota anual</li>
+          <li>✅ Reintegros gratis en toda España</li>
+          <li>✅ Pago contactless y Apple/Google Pay</li>
+          <li>✅ Bloqueo instantáneo en la app</li>
+        </ul>
+        <div class="prod-price">
+          <span class="price-main">0 €</span>
+          <span class="price-sub">/año</span>
+        </div>
+        <button class="cta-btn">Solicitar</button>
+      </div>
+
+      <div class="prod-card featured">
+        <div class="prod-badge">Recomendado</div>
+        <div class="prod-icon">💎</div>
+        <div class="prod-name">Tarjeta Crédito ON</div>
+        <div class="prod-tagline">Crédito inteligente con cashback real</div>
+        <ul class="prod-features">
+          <li>✅ Hasta 3 % cashback en compras</li>
+          <li>✅ Sin intereses pagando a fin de mes</li>
+          <li>✅ Seguro de compra incluido</li>
+          <li>✅ Pagos aplazables desde la app</li>
+        </ul>
+        <div class="prod-price">
+          <span class="price-main">0 €</span>
+          <span class="price-sub">/año el primer año</span>
+        </div>
+        <button class="cta-btn">Solicitar</button>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-icon">✈️</div>
+        <div class="prod-name">Tarjeta Travel</div>
+        <div class="prod-tagline">Tu compañera perfecta en el extranjero</div>
+        <ul class="prod-features">
+          <li>✅ Sin comisiones en divisas</li>
+          <li>✅ Seguro de viaje incluido</li>
+          <li>✅ Reintegros gratuitos en todo el mundo</li>
+          <li>✅ Tipo de cambio interbancario</li>
+        </ul>
+        <div class="prod-price">
+          <span class="price-main">5 €</span>
+          <span class="price-sub">/mes</span>
+        </div>
+        <button class="cta-btn">Solicitar</button>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="product-section" data-category="inversion">
+    <h2 class="section-label">Inversión y ahorro</h2>
+    <div class="product-grid">
+
+      <div class="prod-card">
+        <div class="prod-icon">📊</div>
+        <div class="prod-name">Broker NBO</div>
+        <div class="prod-tagline">Opera en bolsa desde 0 € de comisión</div>
+        <ul class="prod-features">
+          <li>✅ Acciones y ETFs sin comisión</li>
+          <li>✅ Más de 10.000 activos disponibles</li>
+          <li>✅ Análisis en tiempo real</li>
+          <li>✅ Fractional shares desde 1 €</li>
+        </ul>
+        <div class="prod-price">
+          <span class="price-main">0 €</span>
+          <span class="price-sub">comisión de compra</span>
+        </div>
+        <button class="cta-btn">Empezar</button>
+      </div>
+
+      <div class="prod-card featured">
+        <div class="prod-badge">Alta rentabilidad</div>
+        <div class="prod-icon">📈</div>
+        <div class="prod-name">Fondo Ibex 35</div>
+        <div class="prod-tagline">Invierte en las mejores empresas españolas</div>
+        <ul class="prod-features">
+          <li>✅ TIR histórica +8,2 % anual</li>
+          <li>✅ Desde 50 € de inversión</li>
+          <li>✅ Gestión pasiva de bajo coste</li>
+          <li>✅ Liquidez en 24 h</li>
+        </ul>
+        <div class="prod-price">
+          <span class="price-main">0,15 %</span>
+          <span class="price-sub">comisión gestión anual</span>
+        </div>
+        <button class="cta-btn">Invertir</button>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-icon">🌍</div>
+        <div class="prod-name">Plan Pensiones Ibex</div>
+        <div class="prod-tagline">Ahorra para el futuro con ventajas fiscales</div>
+        <ul class="prod-features">
+          <li>✅ Deducción fiscal en IRPF</li>
+          <li>✅ Aportación mínima 30 €/mes</li>
+          <li>✅ Traspaso sin coste desde otros planes</li>
+          <li>✅ Simulador de jubilación</li>
+        </ul>
+        <div class="prod-price">
+          <span class="price-main">0,20 %</span>
+          <span class="price-sub">comisión gestión anual</span>
+        </div>
+        <button class="cta-btn">Contratar</button>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="product-section" data-category="seguros">
+    <h2 class="section-label">Seguros</h2>
+    <div class="product-grid">
+
+      <div class="prod-card">
+        <div class="prod-icon">🏡</div>
+        <div class="prod-name">Seguro de Hogar</div>
+        <div class="prod-tagline">Protege tu hogar con cobertura total</div>
+        <ul class="prod-features">
+          <li>✅ Hasta 60 € de descuento ahora</li>
+          <li>✅ Robo, incendio y daños por agua</li>
+          <li>✅ Asistencia 24 h en el hogar</li>
+          <li>✅ Sin franquicia</li>
+        </ul>
+        <div class="prod-price">
+          <span class="price-main">Desde 12 €</span>
+          <span class="price-sub">/mes</span>
+        </div>
+        <button class="cta-btn">Calcular precio</button>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-icon">❤️</div>
+        <div class="prod-name">Seguro de Vida</div>
+        <div class="prod-tagline">Da tranquilidad a quienes más quieres</div>
+        <ul class="prod-features">
+          <li>✅ Capital desde 50.000 €</li>
+          <li>✅ Sin revisión médica hasta 300.000 €</li>
+          <li>✅ Cobertura accidente e invalidez</li>
+          <li>✅ Precio fijo garantizado 5 años</li>
+        </ul>
+        <div class="prod-price">
+          <span class="price-main">Desde 8 €</span>
+          <span class="price-sub">/mes</span>
+        </div>
+        <button class="cta-btn">Calcular precio</button>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-icon">🚗</div>
+        <div class="prod-name">Seguro de Auto</div>
+        <div class="prod-tagline">Conduce tranquilo con la mejor cobertura</div>
+        <ul class="prod-features">
+          <li>✅ Todo riesgo o terceros ampliado</li>
+          <li>✅ Asistencia en carretera 24 h</li>
+          <li>✅ Coche de sustitución incluido</li>
+          <li>✅ App para gestionar partes</li>
+        </ul>
+        <div class="prod-price">
+          <span class="price-main">Desde 28 €</span>
+          <span class="price-sub">/mes</span>
+        </div>
+        <button class="cta-btn">Calcular precio</button>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="bottom-banner">
+    <div class="bb-text">
+      <h3>¿No sabes por dónde empezar?</h3>
+      <p>Nuestros asesores te ayudan a elegir los productos más adecuados para ti, sin ningún compromiso.</p>
+      <button class="bb-btn">Hablar con un asesor</button>
+    </div>
+    <div class="bb-emoji">🧑‍💼</div>
+  </div>
+
+</div>
+
+</body>
+</html>

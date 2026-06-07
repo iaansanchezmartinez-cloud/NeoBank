@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/common.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayuda – NeoBankOnline</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estiloAyuda.css">
+  <script src="js/ayuda.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="inicio.html">
+    <div class="logo-icon">🏦</div>
+    NBO
+  </a>
+  <nav class="nav">
+    <a href="inicio.html">Inicio</a>
+    <a href="pagos.html">Pagos</a>
+    <a href="contratar.html">Contratar</a>
+    <a href="ayuda.html" class="active">Ayuda</a>
+  </nav>
+  <div class="search-bar">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="¿Cómo podemos ayudarte?" id="searchInput">
+  </div>
+  <button class="search-btn">Buscar</button>
+  <div class="topbar-icons">
+    <button class="icon-btn">🔔<span class="notif-dot"></span></button>
+    <button class="icon-btn">👤</button>
+    <button class="icon-btn">↪</button>
+  </div>
+</header>
+
+<section class="help-hero">
+  <h1>¿En qué podemos ayudarte?</h1>
+  <p>Encuentra respuestas rápidas o contacta con nuestro equipo</p>
+  <div class="hero-search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="Busca tu consulta, p. ej. «transferencia», «tarjeta bloqueada»…">
+    <button>Buscar</button>
+  </div>
+</section>
+
+<div class="page">
+
+  <section class="full-section">
+    <h2 class="section-title">Categorías de ayuda</h2>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div class="cat-icon" style="background:#FFF0E6;color:#FF6200;">💳</div>
+        <div class="cat-name">Tarjetas</div>
+        <div class="cat-desc">Bloqueo, límites, pagos en el extranjero</div>
+        <span class="cat-arrow">›</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:#E6FAF4;color:#00C48C;">🏦</div>
+        <div class="cat-name">Cuentas</div>
+        <div class="cat-desc">Apertura, saldos, movimientos</div>
+        <span class="cat-arrow">›</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:#EEF2FF;color:#7B61FF;">↔️</div>
+        <div class="cat-name">Transferencias</div>
+        <div class="cat-desc">Bizum, SEPA, plazos y comisiones</div>
+        <span class="cat-arrow">›</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:#E0F2FE;color:#3B82F6;">📈</div>
+        <div class="cat-name">Inversiones</div>
+        <div class="cat-desc">Fondos, broker, plan de pensiones</div>
+        <span class="cat-arrow">›</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:#FFF8F3;color:#FF6200;">🔐</div>
+        <div class="cat-name">Seguridad</div>
+        <div class="cat-desc">Contraseñas, verificación, fraude</div>
+        <span class="cat-arrow">›</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:#F5F3FF;color:#7B61FF;">📱</div>
+        <div class="cat-name">App y acceso</div>
+        <div class="cat-desc">Problemas de inicio de sesión y app</div>
+        <span class="cat-arrow">›</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="two-col">
+
+    <section>
+      <h2 class="section-title">Preguntas frecuentes</h2>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q">
+            ¿Cómo bloqueo mi tarjeta de forma inmediata?
+            <span class="faq-chevron">▲</span>
+          </button>
+          <div class="faq-a">
+            Puedes bloquearla desde la app en <strong>Tarjetas → Tu tarjeta → Bloquear</strong>. El bloqueo es instantáneo. También puedes llamar al <strong>900 123 456</strong> disponible 24 h.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            ¿Cuánto tarda una transferencia SEPA?
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-a" style="display:none;">
+            Las transferencias SEPA ordinarias se procesan en el mismo día hábil si se ordenan antes de las 17:00. Las transferencias urgentes llegan en minutos.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            ¿Tiene comisiones la Cuenta Nómina?
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-a" style="display:none;">
+            La Cuenta Nómina es <strong>sin comisiones</strong> si domicilias tu nómina de al menos 600 € mensuales. Sin este requisito, tiene un coste de 3 €/mes.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            ¿Cómo activo el pago por móvil (NFC)?
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-a" style="display:none;">
+            Ve a <strong>Tarjetas → Configurar → Pago sin contacto</strong> y activa el toggle. Asegúrate de tener el NFC del teléfono encendido en los ajustes del dispositivo.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            ¿Qué hago si no reconozco un cargo?
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-a" style="display:none;">
+            Bloquea la tarjeta desde la app y abre una reclamación en <strong>Seguridad → Reclamar cargo</strong>. Nuestro equipo investigará el cargo en un plazo máximo de 5 días hábiles.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            ¿Cómo cambio mi PIN?
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-a" style="display:none;">
+            Accede a <strong>Tarjetas → Tu tarjeta → Cambiar PIN</strong>. Deberás verificar tu identidad con huella o código de seguridad antes de establecer el nuevo PIN.
+          </div>
+        </div>
+      </div>
+
+      <a href="#" class="ver-mas-link">Ver todas las preguntas →</a>
+    </section>
+
+    <aside>
+      <h2 class="section-title">Contacta con nosotros</h2>
+
+      <div class="contact-cards">
+        <div class="contact-card">
+          <div class="contact-icon">💬</div>
+          <div>
+            <div class="contact-name">Chat en vivo</div>
+            <div class="contact-desc">Respuesta inmediata · Lun–Dom 8:00–22:00</div>
+          </div>
+          <button class="contact-btn">Iniciar</button>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-name">Llamada</div>
+            <div class="contact-desc">900 123 456 · Disponible 24 h</div>
+          </div>
+          <button class="contact-btn">Llamar</button>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-name">Correo</div>
+            <div class="contact-desc">Respuesta en menos de 24 h</div>
+          </div>
+          <button class="contact-btn">Escribir</button>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-name">Oficinas NBO</div>
+            <div class="contact-desc">Encuentra tu oficina más cercana</div>
+          </div>
+          <button class="contact-btn">Ver mapa</button>
+        </div>
+      </div>
+
+      <div class="rating-box">
+        <div class="rating-title">¿Fue útil esta página?</div>
+        <div class="rating-stars">
+          <button class="star" data-v="1">★</button>
+          <button class="star" data--v="2">★</button>
+          <button class="star" data-v="3">★</button>
+          <button class="star" data-v="4">★</button>
+          <button class="star" data-v="5">★</button>
+        </div>
+        <p class="rating-sub">Tu opinión nos ayuda a mejorar</p>
+      </div>
+
+    </aside>
+  </div>
+
+</div>
+</body>
+</html>

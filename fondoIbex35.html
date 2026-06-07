@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/common.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fondo Ibex 35 · NeoBankOnline</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estiloFondoIbex35.css">
+  <script src="js/fondoIbex35.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="inicio.html"><div class="logo-icon">🏦</div> NBO</a>
+  <nav class="nav">
+    <a href="inicio.html" class="active">Inicio</a>
+    <a href="pagos.html">Pagos</a>
+    <a href="contratar.html">Contratar</a>
+    <a href="ayuda.html">Ayuda</a>
+  </nav>
+  <div class="search-bar">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="¿Cómo podemos ayudarte?">
+  </div>
+  <button class="search-btn">Buscar</button>
+  <div class="topbar-icons">
+    <button class="icon-btn">🔔<span class="notif-dot"></span></button>
+    <button class="icon-btn">👤</button>
+    <button class="icon-btn">↪</button>
+  </div>
+</header>
+
+<div class="page">
+
+  <p class="page-title">Fondo Ibex 35</p>
+  <p class="page-sub">*7605 · Fondo de inversión indexado</p>
+
+  <div class="banner">
+    <div>
+      <div class="banner-label">Valor de mi inversión</div>
+      <div class="banner-amount">8.214,60 €</div>
+      <div class="banner-sub">Invertido: 7.500,00 € · Ganancia: +714,60 €</div>
+    </div>
+    <div class="banner-right">
+      <div class="banner-stat"><div class="bs-label">Rentabilidad</div><div class="bs-val up">+9,53%</div></div>
+      <div class="banner-stat"><div class="bs-label">Hoy</div><div class="bs-val up">+38,20 €</div></div>
+      <div class="banner-stat"><div class="bs-label">Participaciones</div><div class="bs-val">184,32</div></div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="act-btn primary" onclick="openModal()">💶 Nueva aportación</button>
+    <button class="act-btn" onclick="toast('Abriendo reembolso...')">↩ Reembolsar</button>
+    <button class="act-btn" onclick="toast('Descargando informe fiscal...')">📄 Informe fiscal</button>
+    <button class="act-btn" onclick="toast('Abriendo aportación periódica...')">🔄 Aportación periódica</button>
+  </div>
+
+  <div class="three-col">
+    <div class="stat-card">
+      <div class="sc-label">Rentabilidad anual</div>
+      <div class="sc-val">+12,4%</div>
+      <div class="sc-sub">Desde 01 ene 2025</div>
+      <span class="sc-badge green">▲ Mejor que benchmark</span>
+    </div>
+    <div class="stat-card">
+      <div class="sc-label">Valor liquidativo</div>
+      <div class="sc-val">44,57 €</div>
+      <div class="sc-sub">Por participación · Hoy</div>
+      <span class="sc-badge green">▲ +0,21 € hoy</span>
+    </div>
+    <div class="stat-card">
+      <div class="sc-label">Aportación mensual</div>
+      <div class="sc-val">200,00 €</div>
+      <div class="sc-sub">Próxima: 01 jun 2025</div>
+      <span class="sc-badge blue">🔄 Activa</span>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="stat-card">
+      <div class="sc-label">Evolución del fondo (8 meses)</div>
+      <div class="mini-bars" id="bars-fondo"></div>
+      <div class="mini-labels">
+        <span>Oct</span><span>Nov</span><span>Dic</span><span>Ene</span>
+        <span>Feb</span><span>Mar</span><span>Abr</span><span>May</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-label">Ficha del fondo</div>
+      <div style="display:flex;flex-direction:column;gap:2px;margin-top:4px;">
+        <div class="info-row" style="padding:8px 0;border-bottom:1px solid var(--gray-border);">
+          <span class="info-key">Índice de referencia</span><span class="info-val">IBEX 35 NR</span>
+        </div>
+        <div class="info-row" style="padding:8px 0;border-bottom:1px solid var(--gray-border);">
+          <span class="info-key">Gestora</span><span class="info-val">NBO Gestión</span>
+        </div>
+        <div class="info-row" style="padding:8px 0;border-bottom:1px solid var(--gray-border);">
+          <span class="info-key">Comisión gestión</span><span class="info-val">0,15% anual</span>
+        </div>
+        <div class="info-row" style="padding:8px 0;border-bottom:1px solid var(--gray-border);">
+          <span class="info-key">Riesgo</span><span class="info-val">6 / 7 🔴</span>
+        </div>
+        <div class="info-row" style="padding:8px 0;">
+          <span class="info-key">Inversión mínima</span><span class="info-val">1,00 €</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <span class="panel-title">Historial de aportaciones y reembolsos</span>
+      <button class="panel-action">Ver todo</button>
+    </div>
+    <div class="ap-row">
+      <div class="ap-icon">💶</div>
+      <div class="ap-info"><div class="ap-name">Aportación periódica</div><div class="ap-sub">200 € · 01 may 2025 · 4,49 participaciones a 44,54 €</div></div>
+      <span class="ap-amount neg">−200,00 €</span>
+    </div>
+    <div class="ap-row">
+      <div class="ap-icon">💶</div>
+      <div class="ap-info"><div class="ap-name">Aportación periódica</div><div class="ap-sub">200 € · 01 abr 2025 · 4,51 participaciones a 44,32 €</div></div>
+      <span class="ap-amount neg">−200,00 €</span>
+    </div>
+    <div class="ap-row">
+      <div class="ap-icon">💶</div>
+      <div class="ap-info"><div class="ap-name">Aportación extraordinaria</div><div class="ap-sub">500 € · 15 mar 2025 · 11,36 participaciones a 44,00 €</div></div>
+      <span class="ap-amount neg">−500,00 €</span>
+    </div>
+    <div class="ap-row">
+      <div class="ap-icon">↩</div>
+      <div class="ap-info"><div class="ap-name">Reembolso parcial</div><div class="ap-sub">10 participaciones · 01 feb 2025 · 43,80 € / part.</div></div>
+      <span class="ap-amount pos">+438,00 €</span>
+    </div>
+    <div class="ap-row">
+      <div class="ap-icon">💶</div>
+      <div class="ap-info"><div class="ap-name">Aportación periódica</div><div class="ap-sub">200 € · 01 feb 2025 · 4,57 participaciones a 43,80 €</div></div>
+      <span class="ap-amount neg">−200,00 €</span>
+    </div>
+  </div>
+
+</div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <div class="modal-head-title">💶 Nueva aportación</div>
+        <div class="modal-head-sub">Fondo Ibex 35 · *7605</div>
+      </div>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="field"><label>Desde</label>
+      <select><option>Cuenta Nómina *2914</option><option>Cuenta NoCuenta *5534</option></select>
+    </div>
+    <div class="field"><label>Importe (€)</label><input type="number" placeholder="0,00" min="1"></div>
+    <div class="field"><label>Tipo</label>
+      <select><option>Aportación puntual</option><option>Aportación periódica mensual</option></select>
+    </div>
+    <button class="submit-btn" onclick="closeModal();toast('Aportación realizada correctamente ✓')">Realizar aportación →</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/common.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan Ibex 35 · NeoBankOnline</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estiloPlanIbex35.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="inicio.html"><div class="logo-icon">🏦</div> NBO</a>
+  <nav class="nav">
+    <a href="inicio.html" class="active">Inicio</a>
+    <a href="pagos.html">Pagos</a>
+    <a href="contratar.html">Contratar</a>
+    <a href="ayuda.html">Ayuda</a>
+  </nav>
+  <div class="search-bar">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="¿Cómo podemos ayudarte?">
+  </div>
+  <button class="search-btn">Buscar</button>
+  <div class="topbar-icons">
+    <button class="icon-btn">🔔<span class="notif-dot"></span></button>
+    <button class="icon-btn">👤</button>
+    <button class="icon-btn">↪</button>
+  </div>
+</header>
+
+<div class="page">
+
+  <p class="page-title">Plan Ibex 35</p>
+  <p class="page-sub">*1856 · Plan de pensiones indexado al Ibex 35</p>
+
+  <div class="banner">
+    <div>
+      <div class="banner-label">Derechos consolidados</div>
+      <div class="banner-amount">5.620,40 €</div>
+      <div class="banner-sub">Aportado: 5.200,00 € · Rendimiento: +420,40 €</div>
+    </div>
+    <div class="banner-right">
+      <div class="banner-stat"><div class="bs-label">Rentabilidad</div><div class="bs-val up">+8,08%</div></div>
+      <div class="banner-stat"><div class="bs-label">Participaciones</div><div class="bs-val">126,14</div></div>
+      <div class="banner-stat"><div class="bs-label">Valor liquidativo</div><div class="bs-val">44,56 €</div></div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="act-btn primary" onclick="openModal()">💶 Aportar</button>
+    <button class="act-btn" onclick="toast('Abriendo traslado de plan...')">🔄 Trasladar plan</button>
+    <button class="act-btn" onclick="toast('Descargando certificado fiscal...')">📄 Certificado fiscal</button>
+    <button class="act-btn" onclick="toast('Abriendo beneficiarios...')">👥 Beneficiarios</button>
+  </div>
+
+  <div class="three-col">
+    <div class="stat-card">
+      <div class="sc-label">Deducción fiscal estimada</div>
+      <div class="sc-val">936,00 €</div>
+      <div class="sc-sub">Con tipo marginal del 18%</div>
+      <span class="sc-badge purple">🎁 Ahorro fiscal</span>
+    </div>
+    <div class="stat-card">
+      <div class="sc-label">Aportación máxima anual</div>
+      <div class="sc-val">1.500,00 €</div>
+      <div class="sc-sub">Aportado este año: 600 €</div>
+      <span class="sc-badge green">900 € disponibles</span>
+    </div>
+    <div class="stat-card">
+      <div class="sc-label">Rentabilidad anual</div>
+      <div class="sc-val">+10,2%</div>
+      <div class="sc-sub">Desde 01 ene 2025</div>
+      <span class="sc-badge green">▲ Por encima del índice</span>
+    </div>
+  </div>
+
+  <div class="simulador">
+    <div class="simulador-title">🧮 Simulador de jubilación</div>
+    <div class="sim-row">
+      <label>Aportación mensual (€)</label>
+      <input type="number" id="sim-aport" value="100" oninput="simular()">
+    </div>
+    <div class="sim-row">
+      <label>Años hasta jubilación</label>
+      <input type="number" id="sim-años" value="30" oninput="simular()">
+    </div>
+    <div class="sim-row">
+      <label>Rentabilidad anual estimada (%)</label>
+      <input type="number" id="sim-rent" value="8" oninput="simular()">
+    </div>
+    <div class="sim-result">
+      <div>
+        <div class="sim-result-label">Capital estimado al jubilarte</div>
+        <div class="sim-result-val" id="sim-resultado">136.283 €</div>
+      </div>
+      <div style="font-size:12px;color:var(--gray-text);font-weight:600;">*Estimación orientativa sin garantía de rentabilidad</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="stat-card">
+      <div class="sc-label">Evolución de derechos (8 meses)</div>
+      <div class="mini-bars" id="bars-plan"></div>
+      <div class="mini-labels">
+        <span>Oct</span><span>Nov</span><span>Dic</span><span>Ene</span>
+        <span>Feb</span><span>Mar</span><span>Abr</span><span>May</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-label">Ficha del plan</div>
+      <div style="display:flex;flex-direction:column;gap:0;">
+        <div class="info-row" style="padding:9px 0;border-bottom:1px solid var(--gray-border);"><span class="info-key">Índice de referencia</span><span class="info-val">IBEX 35 NR</span></div>
+        <div class="info-row" style="padding:9px 0;border-bottom:1px solid var(--gray-border);"><span class="info-key">Gestora</span><span class="info-val">NBO Pensiones</span></div>
+        <div class="info-row" style="padding:9px 0;border-bottom:1px solid var(--gray-border);"><span class="info-key">Comisión gestión</span><span class="info-val">0,30% anual</span></div>
+        <div class="info-row" style="padding:9px 0;border-bottom:1px solid var(--gray-border);"><span class="info-key">Riesgo</span><span class="info-val">6 / 7 🔴</span></div>
+        <div class="info-row" style="padding:9px 0;"><span class="info-key">Tipo de plan</span><span class="info-val">Individual</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <span class="panel-title">Historial de aportaciones</span>
+      <button class="panel-action">Ver todo</button>
+    </div>
+    <div class="ap-row">
+      <div class="ap-icon">💶</div>
+      <div class="ap-info"><div class="ap-name">Aportación periódica</div><div class="ap-sub">100 € · 01 may 2025 · 2,24 participaciones a 44,56 €</div></div>
+      <span class="ap-amount neg">−100,00 €</span>
+    </div>
+    <div class="ap-row">
+      <div class="ap-icon">💶</div>
+      <div class="ap-info"><div class="ap-name">Aportación periódica</div><div class="ap-sub">100 € · 01 abr 2025 · 2,26 participaciones a 44,20 €</div></div>
+      <span class="ap-amount neg">−100,00 €</span>
+    </div>
+    <div class="ap-row">
+      <div class="ap-icon">💶</div>
+      <div class="ap-info"><div class="ap-name">Aportación extraordinaria</div><div class="ap-sub">300 € · 28 feb 2025 · 6,90 participaciones a 43,48 €</div></div>
+      <span class="ap-amount neg">−300,00 €</span>
+    </div>
+    <div class="ap-row">
+      <div class="ap-icon">💶</div>
+      <div class="ap-info"><div class="ap-name">Aportación periódica</div><div class="ap-sub">100 € · 01 feb 2025 · 2,30 participaciones a 43,48 €</div></div>
+      <span class="ap-amount neg">−100,00 €</span>
+    </div>
+  </div>
+
+</div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <div class="modal-head-title">💶 Nueva aportación</div>
+        <div class="modal-head-sub">Plan Ibex 35 · *1856</div>
+      </div>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="field"><label>Desde</label>
+      <select><option>Cuenta Nómina *2914</option><option>Cuenta NoCuenta *5534</option></select>
+    </div>
+    <div class="field"><label>Importe (€) — máx. 1.500 €/año</label><input type="number" placeholder="0,00" min="1" max="1500"></div>
+    <div class="field"><label>Tipo</label>
+      <select><option>Aportación puntual</option><option>Aportación periódica mensual</option></select>
+    </div>
+    <div style="background:#EDE9FE;border-radius:10px;padding:11px 14px;margin-bottom:16px;font-size:12px;color:var(--accent);font-weight:600;">
+      🎁 Las aportaciones a planes de pensiones reducen tu base imponible del IRPF.
+    </div>
+    <button class="submit-btn" onclick="closeModal();toast('Aportación al plan realizada ✓')">Realizar aportación →</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+</body>
+</html>

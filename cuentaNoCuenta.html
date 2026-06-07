@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/common.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuenta NoCuenta · NeoBankOnline</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estiloTopbarComun.css">
+  <link rel="stylesheet" href="css/estiloCuentaNoCuenta.css">
+  <script src="js/cuentaNoCuenta.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="inicio.html">
+    <div class="logo-icon">🏦</div>
+    NBO
+  </a>
+  <nav class="nav">
+    <a href="inicio.html" class="active">Inicio</a>
+    <a href="pagos.html">Pagos</a>
+    <a href="contratar.html">Contratar</a>
+    <a href="ayuda.html">Ayuda</a>
+  </nav>
+  <div class="search-bar">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="¿Cómo podemos ayudarte?">
+  </div>
+  <button class="search-btn">Buscar</button>
+  <div class="topbar-icons">
+    <button class="icon-btn">🔔<span class="notif-dot"></span></button>
+    <button class="icon-btn">👤</button>
+    <button class="icon-btn">↪</button>
+  </div>
+</header>
+
+<div class="page">
+
+  <div class="breadcrumb">
+    <a href="inicio.html">Inicio</a>
+    <span>›</span>
+    <span>Tus productos</span>
+    <span>›</span>
+    <span>Cuenta NoCuenta</span>
+  </div>
+
+  <div class="page-header">
+    <div class="page-title-block">
+      <div class="page-title">🍊 Cuenta NoCuenta</div>
+      <div class="page-subtitle">**** **** **** 5534 · Cuenta remunerada</div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-secondary" onclick="toast('Descargando extracto...')">📄 Extracto</button>
+      <button class="btn-secondary" onclick="toast('Abriendo configuración...')">⚙️ Configurar</button>
+      <button class="btn-primary" onclick="toast('Iniciando transferencia...')">↗ Transferir</button>
+    </div>
+  </div>
+
+  <div class="saldo-hero">
+    <div class="sh-label">Saldo disponible</div>
+    <div class="sh-amount">2.841,00 €</div>
+    <div class="sh-iban">ES12 3456 7890 1234 5678 5534 · BIC: NBOBESMMXXX</div>
+    <div class="sh-badges">
+      <div class="sh-badge">🍊 Cuenta NoCuenta</div>
+      <div class="sh-badge">💰 2% TAE</div>
+      <div class="sh-badge">Sin comisiones</div>
+    </div>
+  </div>
+
+  <div class="rem-banner">
+    <div class="rem-info">
+      <div class="rem-label">Cuenta remunerada</div>
+      <div class="rem-title">Tu dinero trabaja para ti</div>
+      <div class="rem-sub">Intereses acreditados el 01/05 · Próximos: 01/06/2025</div>
+    </div>
+    <div class="rem-tae">
+      <div class="rem-tae-value">2%</div>
+      <div class="rem-tae-label">TAE</div>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <button class="action-btn" onclick="toast('Iniciando transferencia...')">
+      <div class="action-circle">↗</div>
+      <span class="action-label">Transferir</span>
+    </button>
+    <button class="action-btn" onclick="toast('Iniciando ingreso...')">
+      <div class="action-circle">↙</div>
+      <span class="action-label">Ingresar</span>
+    </button>
+    <button class="action-btn" onclick="toast('Abriendo Bizum...')">
+      <div class="action-circle">⚡</div>
+      <span class="action-label">Bizum</span>
+    </button>
+    <button class="action-btn" onclick="toast('Abriendo datos de cuenta...')">
+      <div class="action-circle">📋</div>
+      <span class="action-label">Datos</span>
+    </button>
+    <button class="action-btn" onclick="toast('Más opciones...')">
+      <div class="action-circle">···</div>
+      <span class="action-label">Más</span>
+    </button>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="ic-label">Intereses cobrados (YTD)</div>
+      <div class="ic-value ic-green">+28,41 €</div>
+      <div class="ic-sub">Acreditados en 5 mensualidades</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-label">Próximos intereses</div>
+      <div class="ic-value ic-orange">+4,74 €</div>
+      <div class="ic-sub">Estimado el 01/06/2025</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-label">Saldo medio mensual</div>
+      <div class="ic-value">2.840,00 €</div>
+      <div class="ic-sub">Calculado en mayo 2025</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-label">Sin comisiones</div>
+      <div class="ic-value">0,00 €</div>
+      <div class="ic-sub">Ahorro total en comisiones</div>
+    </div>
+  </div>
+
+  <div class="movimientos-card">
+    <div class="mov-header">
+      <span class="mov-title">Movimientos</span>
+      <div class="mov-icons">
+        <button class="mov-icon-btn" onclick="toast('Buscando movimientos...')">🔍</button>
+        <button class="mov-icon-btn" onclick="toast('Descargando...')">⬇</button>
+      </div>
+    </div>
+
+    <div class="mov-filter-bar">
+      <button class="filter-pill active">Todos</button>
+      <button class="filter-pill">Ingresos</button>
+      <button class="filter-pill">Gastos</button>
+      <button class="filter-pill">Intereses</button>
+    </div>
+
+    <div class="date-group"><div class="date-label">Jueves, 01 de mayo</div></div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">💰</div>
+      <div class="mov-info">
+        <div class="mov-name">INTERESES CUENTA NOCUENTA ABR</div>
+        <div class="mov-sub">Intereses remuneración mensual</div>
+        <div class="mov-tag" style="color:var(--green);">Liquidado</div>
+      </div>
+      <span class="mov-amount positive">+4,73 €</span>
+    </div>
+
+    <div class="date-group"><div class="date-label">Lunes, 28 de abril</div></div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">↗</div>
+      <div class="mov-info">
+        <div class="mov-name">TRASPASO A CUENTA NÓMINA *2914</div>
+        <div class="mov-sub">Traspaso entre cuentas</div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−500,00 €</span>
+    </div>
+
+    <div class="date-group"><div class="date-label">Martes, 15 de abril</div></div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">↙</div>
+      <div class="mov-info">
+        <div class="mov-name">TRASPASO DESDE CUENTA NÓMINA *2914</div>
+        <div class="mov-sub">Traspaso entre cuentas</div>
+        <div class="mov-tag" style="color:var(--green);">Liquidado</div>
+      </div>
+      <span class="mov-amount positive">+1.000,00 €</span>
+    </div>
+
+    <div class="date-group"><div class="date-label">Martes, 01 de abril</div></div>
+
+    <div class="mov-row" style="border-bottom:none;">
+      <div class="mov-emoji">💰</div>
+      <div class="mov-info">
+        <div class="mov-name">INTERESES CUENTA NOCUENTA MAR</div>
+        <div class="mov-sub">Intereses remuneración mensual</div>
+        <div class="mov-tag" style="color:var(--green);">Liquidado</div>
+      </div>
+      <span class="mov-amount positive">+4,70 €</span>
+    </div>
+
+  </div>
+
+</div>
+
+<div id="toast">✓ Acción completada</div>
+
+</body>
+</html>

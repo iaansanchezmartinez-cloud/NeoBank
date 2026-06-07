@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/common.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuenta Nómina · NeoBankOnline</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estiloTopbarComun.css">
+  <link rel="stylesheet" href="css/estiloCuentaNomina.css">
+  <script src="js/cuentaNomina.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="inicio.html">
+    <div class="logo-icon">🏦</div>
+    NBO
+  </a>
+  <nav class="nav">
+    <a href="inicio.html" class="active">Inicio</a>
+    <a href="pagos.html">Pagos</a>
+    <a href="contratar.html">Contratar</a>
+    <a href="ayuda.html">Ayuda</a>
+  </nav>
+  <div class="search-bar">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="¿Cómo podemos ayudarte?">
+  </div>
+  <button class="search-btn">Buscar</button>
+  <div class="topbar-icons">
+    <button class="icon-btn">🔔<span class="notif-dot"></span></button>
+    <button class="icon-btn">👤</button>
+    <button class="icon-btn">↪</button>
+  </div>
+</header>
+
+<div class="page">
+
+  <div class="breadcrumb">
+    <a href="inicio.html">Inicio</a>
+    <span>›</span>
+    <span>Tus productos</span>
+    <span>›</span>
+    <span>Cuenta Nómina</span>
+  </div>
+
+  <div class="page-header">
+    <div class="page-title-block">
+      <div class="page-title">🏠 Cuenta Nómina</div>
+      <div class="page-subtitle">**** **** **** 2914 · Cuenta corriente</div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-secondary" onclick="toast('Descargando extracto...')">📄 Extracto</button>
+      <button class="btn-secondary" onclick="toast('Abriendo configuración...')">⚙️ Configurar</button>
+      <button class="btn-primary" onclick="toast('Iniciando transferencia...')">↗ Transferir</button>
+    </div>
+  </div>
+
+  <div class="saldo-hero">
+    <div class="sh-label">Saldo disponible</div>
+    <div class="sh-amount">3.547,00 €</div>
+    <div class="sh-iban">ES12 3456 7890 1234 5678 2914 · BIC: NBOBESMMXXX</div>
+    <div class="sh-badges">
+      <div class="sh-badge">🏠 Cuenta Nómina</div>
+      <div class="sh-badge green">✓ Nómina domiciliada</div>
+      <div class="sh-badge">0% comisiones</div>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <button class="action-btn" onclick="toast('Iniciando transferencia...')">
+      <div class="action-circle">↗</div>
+      <span class="action-label">Transferir</span>
+    </button>
+    <button class="action-btn" onclick="toast('Iniciando ingreso...')">
+      <div class="action-circle">↙</div>
+      <span class="action-label">Ingresar</span>
+    </button>
+    <button class="action-btn" onclick="toast('Abriendo Bizum...')">
+      <div class="action-circle">⚡</div>
+      <span class="action-label">Bizum</span>
+    </button>
+    <button class="action-btn" onclick="toast('Abriendo domiciliaciones...')">
+      <div class="action-circle">🔄</div>
+      <span class="action-label">Recibos</span>
+    </button>
+    <button class="action-btn" onclick="toast('Abriendo datos de cuenta...')">
+      <div class="action-circle">📋</div>
+      <span class="action-label">Datos</span>
+    </button>
+    <button class="action-btn" onclick="toast('Más opciones...')">
+      <div class="action-circle">···</div>
+      <span class="action-label">Más</span>
+    </button>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="ic-label">Ingresos este mes</div>
+      <div class="ic-value ic-green">+2.800,00 €</div>
+      <div class="ic-sub">Nómina domiciliada el 28/04</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-label">Gastos este mes</div>
+      <div class="ic-value ic-red">−1.243,50 €</div>
+      <div class="ic-sub">38 movimientos en mayo</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-label">Recibos domiciliados</div>
+      <div class="ic-value">12</div>
+      <div class="ic-sub">Próximo: Alquiler el 01/06</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-label">Cashback acumulado</div>
+      <div class="ic-value ic-green">+18,40 €</div>
+      <div class="ic-sub">Este mes · Programa NBO+</div>
+    </div>
+  </div>
+
+  <div class="movimientos-card">
+    <div class="mov-header">
+      <span class="mov-title">Movimientos</span>
+      <div class="mov-icons">
+        <button class="mov-icon-btn" onclick="toast('Buscando movimientos...')">🔍</button>
+        <button class="mov-icon-btn" onclick="toast('Descargando...')">⬇</button>
+      </div>
+    </div>
+
+    <div class="mov-filter-bar">
+      <button class="filter-pill active">Todos</button>
+      <button class="filter-pill">Ingresos</button>
+      <button class="filter-pill">Gastos</button>
+      <button class="filter-pill">Recibos</button>
+      <button class="filter-pill">Transferencias</button>
+    </div>
+
+    <div class="retenidos-row" onclick="toggleRetenidos()">
+      <div class="retenidos-left">
+        <span class="ret-dot"></span>
+        Retenidos (3)
+      </div>
+      <span class="ret-chevron" id="ret-chevron">⌄</span>
+    </div>
+    <div class="retenidos-detail" id="retenidos-detail">
+      <div class="ret-item"><span class="ri-name">Netflix</span><span class="ri-amount">−15,99 €</span></div>
+      <div class="ret-item"><span class="ri-name">Seguro Hogar NBO</span><span class="ri-amount">−28,40 €</span></div>
+      <div class="ret-item"><span class="ri-name">Comunidad propietarios</span><span class="ri-amount">−95,00 €</span></div>
+    </div>
+
+    <div class="date-group"><div class="date-label">Lunes, 12 de mayo</div></div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">💰</div>
+      <div class="mov-info">
+        <div class="mov-name">NÓMINA EMPRESA TECNOLOGÍAS S.L.</div>
+        <div class="mov-sub">Transferencia recibida</div>
+        <div class="mov-tag" style="color:var(--green);">Liquidado</div>
+      </div>
+      <span class="mov-amount positive">+2.800,00 €</span>
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">🛒</div>
+      <div class="mov-info">
+        <div class="mov-name">MERCADONA #1204 MADRID</div>
+        <div class="mov-sub">Supermercados</div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−87,45 €</span>
+    </div>
+
+    <div class="date-group"><div class="date-label">Viernes, 09 de mayo</div></div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">🏠</div>
+      <div class="mov-info">
+        <div class="mov-name">ALQUILER MAYO 2025</div>
+        <div class="mov-sub">Recibo domiciliado · Arrendamiento</div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−850,00 €</span>
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">⚡</div>
+      <div class="mov-info">
+        <div class="mov-name">ENDESA ENERGÍA</div>
+        <div class="mov-sub">Recibo domiciliado · Suministros</div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−63,20 €</span>
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">📱</div>
+      <div class="mov-info">
+        <div class="mov-name">MOVISTAR FACTURA ABR</div>
+        <div class="mov-sub">Recibo domiciliado · Telecomunicaciones</div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−45,90 €</span>
+    </div>
+
+    <div class="date-group"><div class="date-label">Miércoles, 07 de mayo</div></div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">💳</div>
+      <div class="mov-info">
+        <div class="mov-name">LIQUIDACIÓN TARJETA CRÉDITO *3017</div>
+        <div class="mov-sub">Pago de tarjeta</div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−320,00 €</span>
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">⚡</div>
+      <div class="mov-info">
+        <div class="mov-name">BIZUM RECIBIDO · Ana Martínez</div>
+        <div class="mov-sub">Bizum · Ref: Cena viernes</div>
+        <div class="mov-tag" style="color:var(--green);">Liquidado</div>
+      </div>
+      <span class="mov-amount positive">+35,00 €</span>
+    </div>
+
+    <div class="date-group"><div class="date-label">Martes, 06 de mayo</div></div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">⛽</div>
+      <div class="mov-info">
+        <div class="mov-name">REPSOL CTRA CORUÑA KM 14</div>
+        <div class="mov-sub">Gasolineras</div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−58,00 €</span>
+    </div>
+
+    <div class="mov-row" style="border-bottom:none;">
+      <div class="mov-emoji">🏥</div>
+      <div class="mov-info">
+        <div class="mov-name">CLINICA DENTAL SONRISA MADRID</div>
+        <div class="mov-sub">Salud y farmacias</div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−120,00 €</span>
+    </div>
+
+  </div>
+
+</div>
+
+<div id="toast">✓ Acción completada</div>
+
+</body>
+</html>

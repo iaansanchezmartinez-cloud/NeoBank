@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión · NeoBankOnline</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estiloLogin.css">
+</head>
+<body>
+
+<div class="login-wrapper">
+
+  <!-- ── PANEL IZQUIERDO ── -->
+  <div class="login-left">
+    <div class="left-content">
+
+      <div class="left-logo">
+        <div class="left-logo-icon">🏦</div>
+        <span class="left-logo-text">NeoBankOnline</span>
+      </div>
+
+      <h1 class="left-tagline">Tu dinero,<br>bajo <span>tu control.</span></h1>
+      <p class="left-sub">Gestiona tus cuentas, inversiones y pagos desde un solo lugar. Seguro, rápido y siempre disponible.</p>
+
+      <div class="left-features">
+        <div class="feature-pill"><span class="fp-icon">🔒</span> Acceso con doble factor de autenticación</div>
+        <div class="feature-pill"><span class="fp-icon">📈</span> Invierte en fondos y planes de pensiones</div>
+        <div class="feature-pill"><span class="fp-icon">💸</span> Transferencias nacionales e internacionales</div>
+        <div class="feature-pill"><span class="fp-icon">📱</span> Disponible en web y móvil 24/7</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── PANEL DERECHO ── -->
+  <div class="login-right">
+
+    <div class="login-right-top">
+      ¿No tienes cuenta?<a href="#">Regístrate gratis</a>
+    </div>
+
+    <div class="form-wrap">
+
+      <h2 class="form-title">Bienvenido de nuevo 👋</h2>
+      <p class="form-subtitle">Introduce tus credenciales para acceder</p>
+
+      <!-- BANNER DE ERROR GLOBAL -->
+      <div class="error-banner" id="error-banner">
+        <span>⚠️</span>
+        <span id="error-banner-text">Usuario o contraseña incorrectos. Inténtalo de nuevo.</span>
+      </div>
+
+      <!-- FORMULARIO -->
+      <form id="login-form" onsubmit="handleLogin(event)" novalidate>
+
+        <!-- USUARIO -->
+        <div class="field">
+          <label for="usuario">Usuario o email</label>
+          <div class="input-wrap">
+            <input
+              type="text"
+              id="usuario"
+              name="usuario"
+              placeholder="tu@email.com o DNI"
+              autocomplete="username"
+              oninput="clearError('usuario')"
+            >
+            <span class="input-icon">👤</span>
+          </div>
+          <div class="error-msg" id="error-usuario">Por favor, introduce tu usuario o email.</div>
+        </div>
+
+        <!-- CONTRASEÑA -->
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              oninput="clearError('password')"
+            >
+            <button type="button" class="input-icon" id="toggle-pass" onclick="togglePassword()" title="Mostrar / ocultar contraseña">👁</button>
+          </div>
+          <div class="error-msg" id="error-password">Por favor, introduce tu contraseña.</div>
+        </div>
+
+        <!-- RECORDAR + OLVIDÉ -->
+        <div class="options-row">
+          <label class="checkbox-wrap">
+            <input type="checkbox" id="remember">
+            <div class="custom-check" id="check-visual">✓</div>
+            Recordar usuario
+          </label>
+          <a href="#" class="forgot-link" onclick="showForgot(event)">¿Olvidaste la contraseña?</a>
+        </div>
+
+        <!-- BOTÓN ENTRAR -->
+        <button type="submit" class="submit-btn" id="submit-btn">
+          <span class="btn-text">Entrar en mi cuenta →</span>
+          <span class="btn-spinner"><div class="spinner-circle"></div></span>
+        </button>
+
+      </form>
+
+      <!-- DIVISOR -->
+      <div class="divider">o accede con</div>
+
+      <!-- BIOMETRÍA -->
+      <button class="biometric-btn" onclick="showToast('Autenticación biométrica no disponible en este dispositivo')">
+        <span>🪪</span> Certificado digital / DNIe
+      </button>
+
+      <!-- PIE -->
+      <div class="form-footer">
+        Al acceder aceptas nuestros
+        <a href="#">Términos y condiciones</a> y la
+        <a href="#">Política de privacidad</a>.<br>
+        ¿Necesitas ayuda? <a href="#">Contacta con soporte</a>
+      </div>
+
+      <!-- SEGURIDAD -->
+      <div class="security-row">
+        <div class="sec-badge"><span>🔒</span> SSL 256-bit</div>
+        <div class="sec-badge"><span>🛡️</span> 2FA activo</div>
+        <div class="sec-badge"><span>✅</span> Banco regulado</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL OLVIDÉ CONTRASEÑA -->
+<div class="modal-overlay" id="modal-forgot">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <div class="modal-head-title">🔑 Recuperar contraseña</div>
+        <div class="modal-head-sub">Te enviaremos un enlace a tu email</div>
+      </div>
+      <button class="close-btn" onclick="closeForgot()">✕</button>
+    </div>
+    <div class="field">
+      <label>Email o usuario</label>
+      <div class="input-wrap">
+        <input type="email" id="forgot-email" placeholder="tu@email.com">
+        <span class="input-icon">📧</span>
+      </div>
+    </div>
+    <button class="modal-submit-btn" onclick="sendRecovery()">Enviar enlace de recuperación →</button>
+  </div>
+</div>
+
+<!-- MODAL 2FA -->
+<div class="modal-overlay" id="modal-2fa">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <div class="modal-head-title">📱 Verificación en dos pasos</div>
+        <div class="modal-head-sub">Hemos enviado un código SMS al ••• ••• 914</div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--gray-text);font-weight:600;margin-bottom:20px;">
+      Introduce el código de 6 dígitos para completar el acceso. Válido durante 5 minutos.
+    </p>
+    <div class="otp-wrap" id="otp-wrap">
+      <input class="otp-input" type="text" maxlength="1" oninput="otpMove(this,0)" onkeydown="otpBack(event,0)">
+      <input class="otp-input" type="text" maxlength="1" oninput="otpMove(this,1)" onkeydown="otpBack(event,1)">
+      <input class="otp-input" type="text" maxlength="1" oninput="otpMove(this,2)" onkeydown="otpBack(event,2)">
+      <input class="otp-input" type="text" maxlength="1" oninput="otpMove(this,3)" onkeydown="otpBack(event,3)">
+      <input class="otp-input" type="text" maxlength="1" oninput="otpMove(this,4)" onkeydown="otpBack(event,4)">
+      <input class="otp-input" type="text" maxlength="1" oninput="otpMove(this,5)" onkeydown="otpBack(event,5)">
+    </div>
+    <div class="error-msg" id="otp-error" style="margin-bottom:12px;">Código incorrecto. Inténtalo de nuevo.</div>
+    <button class="modal-submit-btn" id="otp-btn" onclick="verifyOTP()">Verificar código →</button>
+    <div style="text-align:center;margin-top:14px;">
+      <a href="#" style="font-size:13px;font-weight:700;color:var(--orange);text-decoration:none;" onclick="resendOTP(event)">
+        Reenviar código <span id="resend-timer">(30s)</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<style>
+  /* Extra styles only for login page elements */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5); z-index: 999;
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+
+  @keyframes modalIn {
+    from { opacity:0; transform:scale(0.93) translateY(10px); }
+    to   { opacity:1; transform:scale(1) translateY(0); }
+  }
+
+  .modal-box {
+    background: #fff; border-radius: 20px; padding: 28px;
+    width: 400px; max-width: 92vw;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    animation: modalIn 0.25s ease;
+  }
+
+  .modal-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .modal-head-title { font-size: 17px; font-weight: 800; color: var(--dark-text); }
+  .modal-head-sub   { font-size: 12px; color: var(--gray-text); margin-top: 3px; font-weight: 600; }
+
+  .close-btn {
+    background: var(--gray-bg); border: none; border-radius: 50%;
+    width: 32px; height: 32px; cursor: pointer; font-size: 15px; color: var(--gray-text);
+    flex-shrink: 0;
+  }
+  .close-btn:hover { background: #FFE0D4; color: var(--orange); }
+
+  .modal-submit-btn {
+    width: 100%; background: var(--orange); color: white; border: none;
+    border-radius: 12px; padding: 13px;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 15px;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .modal-submit-btn:hover { background: var(--orange-light); }
+
+  /* OTP inputs */
+  .otp-wrap {
+    display: flex; gap: 10px; justify-content: center; margin-bottom: 20px;
+  }
+
+  .otp-input {
+    width: 48px; height: 56px;
+    border: 2px solid var(--gray-border); border-radius: 12px;
+    text-align: center; font-size: 22px; font-weight: 800;
+    font-family: 'Nunito', sans-serif; color: var(--dark-text);
+    background: var(--gray-bg); outline: none;
+    transition: all 0.2s;
+  }
+
+  .otp-input:focus { border-color: var(--orange); background: #fff; box-shadow: 0 0 0 3px rgba(255,98,0,0.1); }
+  .otp-input.filled { border-color: var(--orange); background: var(--orange-pale); }
+  .otp-input.error-otp { border-color: var(--red); background: var(--red-pale); animation: shakeX 0.4s ease; }
+
+  @keyframes shakeX {
+    0%,100% { transform: translateX(0); }
+    20%,60%  { transform: translateX(-5px); }
+    40%,80%  { transform: translateX(5px); }
+  }
+
+  #toast {
+    position: fixed; bottom: 32px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--dark-text); color: #fff;
+    padding: 14px 24px; border-radius: 50px;
+    font-size: 14px; font-weight: 700; z-index: 1000;
+    transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+    white-space: nowrap; pointer-events: none;
+    font-family: 'Nunito', sans-serif;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Checkbox animation */
+  .custom-check { transition: background 0.2s, border-color 0.2s; }
+</style>
+
+<script>
+  // ── CREDENCIALES DE DEMO ──
+  // Usuario: admin   Contraseña: 1234
+  // Usuario: usuario@nbo.es   Contraseña: nbo2025
+  const USERS = {
+    'admin':         '1234',
+    'usuario@nbo.es': 'nbo2025',
+  };
+
+  // ── CHECKBOX PERSONALIZADO ──
+  document.getElementById('remember').addEventListener('change', function() {
+    document.getElementById('check-visual').style.background = this.checked ? 'var(--orange)' : '';
+    document.getElementById('check-visual').style.borderColor = this.checked ? 'var(--orange)' : '';
+  });
+
+  // Cargar usuario recordado
+  window.addEventListener('load', () => {
+    const saved = localStorage.getItem('nbo_remember_user');
+    if (saved) {
+      document.getElementById('usuario').value = saved;
+      document.getElementById('remember').checked = true;
+      document.getElementById('check-visual').style.background = 'var(--orange)';
+      document.getElementById('check-visual').style.borderColor = 'var(--orange)';
+    }
+  });
+
+  // ── MOSTRAR / OCULTAR CONTRASEÑA ──
+  let passVisible = false;
+  function togglePassword() {
+    passVisible = !passVisible;
+    const input = document.getElementById('password');
+    const btn   = document.getElementById('toggle-pass');
+    input.type  = passVisible ? 'text' : 'password';
+    btn.textContent = passVisible ? '🙈' : '👁';
+  }
+
+  // ── LIMPIAR ERRORES ──
+  function clearError(field) {
+    document.getElementById('input-' + field)?.classList.remove('error');
+    document.getElementById('error-' + field)?.classList.remove('show');
+    document.getElementById('error-banner')?.classList.remove('show');
+  }
+
+  // ── VALIDAR Y ENVIAR ──
+  function handleLogin(e) {
+    e.preventDefault();
+
+    const usuario  = document.getElementById('usuario').value.trim();
+    const password = document.getElementById('password').value;
+    let valid = true;
+
+    // Validar usuario
+    if (!usuario) {
+      document.getElementById('usuario').classList.add('error');
+      document.getElementById('error-usuario').classList.add('show');
+      valid = false;
+    }
+
+    // Validar password
+    if (!password) {
+      document.getElementById('password').classList.add('error');
+      document.getElementById('error-password').classList.add('show');
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    // Loading state
+    const btn = document.getElementById('submit-btn');
+    btn.classList.add('loading');
+
+    setTimeout(() => {
+      btn.classList.remove('loading');
+
+      // Comprobar credenciales
+      if (USERS[usuario] && USERS[usuario] === password) {
+        // Guardar usuario si recuerda
+        if (document.getElementById('remember').checked) {
+          localStorage.setItem('nbo_remember_user', usuario);
+        } else {
+          localStorage.removeItem('nbo_remember_user');
+        }
+        // Lanzar 2FA
+        open2FA();
+      } else {
+        // Error de credenciales
+        document.getElementById('usuario').classList.add('error');
+        document.getElementById('password').classList.add('error');
+        const banner = document.getElementById('error-banner');
+        document.getElementById('error-banner-text').textContent =
+          'Usuario o contraseña incorrectos. Inténtalo de nuevo.';
+        banner.classList.remove('show');
+        void banner.offsetWidth; // reset animation
+        banner.classList.add('show');
+      }
+    }, 1400);
+  }
+
+  // ── 2FA ──
+  function open2FA() {
+    document.getElementById('modal-2fa').classList.add('open');
+    document.querySelectorAll('.otp-input').forEach(i => {
+      i.value = '';
+      i.classList.remove('filled', 'error-otp');
+    });
+    document.getElementById('otp-error').classList.remove('show');
+    setTimeout(() => document.querySelectorAll('.otp-input')[0].focus(), 100);
+    startResendTimer();
+  }
+
+  function otpMove(input, index) {
+    input.value = input.value.replace(/\D/g, '');
+    if (input.value) {
+      input.classList.add('filled');
+      const inputs = document.querySelectorAll('.otp-input');
+      if (index < 5) inputs[index + 1].focus();
+      else verifyOTP();
+    } else {
+      input.classList.remove('filled');
+    }
+  }
+
+  function otpBack(e, index) {
+    if (e.key === 'Backspace') {
+      const inputs = document.querySelectorAll('.otp-input');
+      if (!inputs[index].value && index > 0) {
+        inputs[index - 1].focus();
+        inputs[index - 1].value = '';
+        inputs[index - 1].classList.remove('filled');
+      }
+    }
+  }
+
+  function verifyOTP() {
+    const inputs = document.querySelectorAll('.otp-input');
+    const code   = Array.from(inputs).map(i => i.value).join('');
+
+    if (code.length < 6) {
+      showOTPError();
+      return;
+    }
+
+    const btn = document.getElementById('otp-btn');
+    btn.textContent = 'Verificando...';
+    btn.style.opacity = '0.75';
+    btn.style.pointerEvents = 'none';
+
+    setTimeout(() => {
+      // Código de demo: 123456
+      if (code === '123456') {
+        document.getElementById('modal-2fa').classList.remove('open');
+        showToast('✅ Acceso correcto. Bienvenido/a');
+        setTimeout(() => { sessionStorage.setItem('nbo_logged_in', 'true');
+        window.location.href = 'inicio.html'; }, 1200);
+      } else {
+        btn.textContent = 'Verificar código →';
+        btn.style.opacity = '';
+        btn.style.pointerEvents = '';
+        showOTPError();
+      }
+    }, 1000);
+  }
+
+  function showOTPError() {
+    document.querySelectorAll('.otp-input').forEach(i => {
+      i.classList.add('error-otp');
+      i.classList.remove('filled');
+      setTimeout(() => i.classList.remove('error-otp'), 500);
+    });
+    document.getElementById('otp-error').classList.add('show');
+  }
+
+  // Resend timer
+  let resendInterval;
+  function startResendTimer() {
+    clearInterval(resendInterval);
+    let secs = 30;
+    document.getElementById('resend-timer').textContent = '(' + secs + 's)';
+    resendInterval = setInterval(() => {
+      secs--;
+      if (secs <= 0) {
+        clearInterval(resendInterval);
+        document.getElementById('resend-timer').textContent = '';
+      } else {
+        document.getElementById('resend-timer').textContent = '(' + secs + 's)';
+      }
+    }, 1000);
+  }
+
+  function resendOTP(e) {
+    e.preventDefault();
+    const timer = document.getElementById('resend-timer').textContent;
+    if (timer) { showToast('Espera ' + timer + ' para reenviar'); return; }
+    showToast('Código reenviado por SMS 📱');
+    startResendTimer();
+  }
+
+  // ── RECUPERAR CONTRASEÑA ──
+  function showForgot(e) {
+    e.preventDefault();
+    document.getElementById('modal-forgot').classList.add('open');
+    setTimeout(() => document.getElementById('forgot-email').focus(), 100);
+  }
+
+  function closeForgot() {
+    document.getElementById('modal-forgot').classList.remove('open');
+  }
+
+  function sendRecovery() {
+    const email = document.getElementById('forgot-email').value.trim();
+    if (!email) {
+      showToast('⚠️ Introduce tu email');
+      return;
+    }
+    closeForgot();
+    showToast('📧 Enlace enviado a ' + email);
+  }
+
+  document.getElementById('modal-forgot').addEventListener('click', function(e) {
+    if (e.target === this) closeForgot();
+  });
+
+  // ── TOAST ──
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  // Tecla Enter en OTP
+  document.querySelectorAll('.otp-input').forEach(input => {
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') verifyOTP();
+    });
+  });
+</script>
+
+</body>
+</html>

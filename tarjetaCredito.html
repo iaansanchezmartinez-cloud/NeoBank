@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/common.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarjeta Crédito · NeoBankOnline</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estiloTopbarComun.css">
+  <link rel="stylesheet" href="css/estiloTarjetaCredito.css">
+  <script src="js/tarjetaCredito.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="inicio.html">
+    <div class="logo-icon">🏦</div>
+    NBO
+  </a>
+  <nav class="nav">
+    <a href="inicio.html" class="active">Inicio</a>
+    <a href="pagos.html">Pagos</a>
+    <a href="contratar.html">Contratar</a>
+    <a href="ayuda.html">Ayuda</a>
+  </nav>
+  <div class="search-bar">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="¿Cómo podemos ayudarte?">
+  </div>
+  <button class="search-btn">Buscar</button>
+  <div class="topbar-icons">
+    <button class="icon-btn">🔔<span class="notif-dot"></span></button>
+    <button class="icon-btn">👤</button>
+    <button class="icon-btn">↪</button>
+  </div>
+</header>
+
+<div class="page">
+
+  <div class="breadcrumb">
+    <a href="inicio.html">Inicio</a>
+    <span>›</span>
+    <span>Tus productos</span>
+    <span>›</span>
+    <span>Tarjeta Crédito</span>
+  </div>
+
+  <div class="page-header">
+    <div class="page-title-block">
+      <div class="page-title">💎 Tarjeta Crédito</div>
+      <div class="page-subtitle">**** **** **** 3017 · Mastercard · ON</div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-secondary" onclick="toast('Consultando PIN...')">❄️ PIN</button>
+      <button class="btn-secondary" onclick="toast('Abriendo extracto...')">📄 Extracto</button>
+      <button class="btn-secondary" onclick="toast('Abriendo configuración...')">⚙️ Configurar</button>
+    </div>
+  </div>
+
+  <div class="card-stage">
+    <div style="position:relative;">
+      <div class="bank-card">
+        <div class="card-top">
+          <div class="card-logo">NBO</div>
+          <div class="mastercard-circles">
+            <div class="mc-circle"></div>
+            <div class="mc-circle"></div>
+          </div>
+        </div>
+        <div class="card-type">Tarjeta Crédito Premium</div>
+        <div class="card-number">**** **** **** 3017</div>
+      </div>
+      <button class="dots-btn" onclick="toggleDots(event)">···</button>
+      <div class="dots-dropdown" id="dots-dropdown">
+        <div class="dd-item" onclick="toast('Compartir número de tarjeta...')"><span class="dd-icon">📋</span> Número de tarjeta</div>
+        <div class="dd-item" onclick="toast('Consultando PIN...')"><span class="dd-icon">❄️</span> PIN</div>
+        <div class="dd-item" onclick="toast('Consultando fecha y CVV...')"><span class="dd-icon">📅</span> Fecha y CVV</div>
+        <div class="dd-item" onclick="toast('Abriendo extractos...')"><span class="dd-icon">📄</span> Extractos y certificados</div>
+        <div class="dd-item" onclick="toast('Bloqueando tarjeta...')"><span class="dd-icon">🚫</span> Bloquear tarjeta</div>
+        <div class="dd-item" onclick="toast('Mostrando bloqueadas y canceladas...')"><span class="dd-icon">🗃️</span> Ver bloqueadas y canceladas</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="credit-summary">
+    <div class="cs-grid">
+      <div class="cs-item">
+        <div class="cs-label">Crédito usado</div>
+        <div class="cs-value red">957,40 €</div>
+      </div>
+      <div class="cs-item">
+        <div class="cs-label">Disponible</div>
+        <div class="cs-value green">2.042,60 €</div>
+      </div>
+      <div class="cs-item">
+        <div class="cs-label">Límite total</div>
+        <div class="cs-value">3.000,00 €</div>
+      </div>
+    </div>
+    <div class="limite-bar-wrap">
+      <div class="limite-bar-labels">
+        <span>0 €</span>
+        <span>Usado: 32%</span>
+        <span>3.000 €</span>
+      </div>
+      <div class="limite-bar-track">
+        <div class="limite-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <button class="action-btn" onclick="toast('Aplazando pago...')">
+      <div class="action-circle">📆</div>
+      <span class="action-label">Aplazar</span>
+    </button>
+    <button class="action-btn" onclick="toast('Abriendo pago...')">
+      <div class="action-circle">💸</div>
+      <span class="action-label">Pagar</span>
+    </button>
+    <button class="action-btn" onclick="toast('Abriendo configuración de alertas...')">
+      <div class="action-circle">🔔</div>
+      <span class="action-label">Alertas</span>
+    </button>
+    <button class="action-btn" onclick="toast('Abriendo plan de viaje...')">
+      <div class="action-circle">✈️</div>
+      <span class="action-label">Plan viaje</span>
+    </button>
+    <button class="action-btn" onclick="toast('Cambiando límite...')">
+      <div class="action-circle">🎚️</div>
+      <span class="action-label">Límite</span>
+    </button>
+    <button class="action-btn" onclick="toast('Más opciones...')">
+      <div class="action-circle">···</div>
+      <span class="action-label">Más</span>
+    </button>
+  </div>
+
+  <div class="prox-card">
+    <div class="prox-info">
+      <div class="prox-label">Próxima liquidación</div>
+      <div class="prox-date">7 de junio de 2025</div>
+      <div class="prox-sub">Cargo en Cuenta Nómina *2914</div>
+    </div>
+    <div class="prox-amount-block">
+      <div class="prox-amount-label">Importe a pagar</div>
+      <div class="prox-amount">957,40 €</div>
+    </div>
+  </div>
+
+  <div class="movimientos-card">
+    <div class="mov-header">
+      <span class="mov-title">Movimientos del período</span>
+      <div class="mov-icons">
+        <button class="mov-icon-btn" onclick="toast('Buscando...')">🔍</button>
+        <button class="mov-icon-btn" onclick="toast('Descargando...')">⬇</button>
+      </div>
+    </div>
+
+    <div class="mov-filter-bar">
+      <button class="filter-pill active">Todos</button>
+      <button class="filter-pill">Compras</button>
+      <button class="filter-pill">Aplazados</button>
+      <button class="filter-pill">Cuotas</button>
+    </div>
+
+    <div class="retenidos-row" onclick="toggleRetenidos()">
+      <div class="retenidos-left"><span class="ret-dot"></span>Retenidos (4)</div>
+      <span class="ret-chevron" id="ret-chevron">⌄</span>
+    </div>
+    <div class="retenidos-detail" id="retenidos-detail">
+      <div class="ret-item"><span class="ri-name">Amazon Prime Video</span><span class="ri-amount">−8,99 €</span></div>
+      <div class="ret-item"><span class="ri-name">El Corte Inglés Online</span><span class="ri-amount">−149,00 €</span></div>
+      <div class="ret-item"><span class="ri-name">RENFE AVE Madrid-BCN</span><span class="ri-amount">−78,50 €</span></div>
+      <div class="ret-item"><span class="ri-name">Booking.com reserva</span><span class="ri-amount">−210,00 €</span></div>
+    </div>
+
+    <div class="date-group"><div class="date-label">Domingo, 11 de mayo</div></div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">🛍️</div>
+      <div class="mov-info">
+        <div class="mov-name">ZARA GRAN VÍA MADRID</div>
+        <div class="mov-sub">Moda y complementos</div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−89,95 €</span>
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">🍽️</div>
+      <div class="mov-info">
+        <div class="mov-name">RESTAURANTE DIVERXO MADRID</div>
+        <div class="mov-sub">Cafeterías y restaurantes</div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−187,00 €</span>
+    </div>
+
+    <div class="date-group"><div class="date-label">Viernes, 09 de mayo</div></div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">🏨</div>
+      <div class="mov-info">
+        <div class="mov-name">HOTEL GRAN MELIÁ MADRID</div>
+        <div class="mov-sub">Viajes y alojamiento</div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−320,00 €</span>
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">⛽</div>
+      <div class="mov-info">
+        <div class="mov-name">BP STATION CASTELLANA</div>
+        <div class="mov-sub">Gasolineras</div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−55,00 €</span>
+    </div>
+
+    <div class="date-group"><div class="date-label">Miércoles, 07 de mayo</div></div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">💻</div>
+      <div class="mov-info">
+        <div class="mov-name">APPLE STORE MADRID</div>
+        <div class="mov-sub">Electrónica · <span style="color:var(--purple);font-weight:700;">Aplazado 3 meses</span></div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−239,00 €</span>
+    </div>
+
+    <div class="mov-row" style="border-bottom:none;">
+      <div class="mov-emoji">🎭</div>
+      <div class="mov-info">
+        <div class="mov-name">TEATROS DEL CANAL MADRID</div>
+        <div class="mov-sub">Ocio y cultura</div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−66,45 €</span>
+    </div>
+
+  </div>
+
+</div>
+
+<div id="toast">✓ Acción completada</div>
+
+</body>
+</html>

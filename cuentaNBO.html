@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/common.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuenta NBO · NeoBankOnline</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estiloCuentaNBO.css">
+  <script src="js/cuentaNBO.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="inicio.html">
+    <div class="logo-icon">🏦</div>
+    NBO
+  </a>
+  <nav class="nav">
+    <a href="inicio.html" class="active">Inicio</a>
+    <a href="pagos.html">Pagos</a>
+    <a href="contratar.html">Contratar</a>
+    <a href="ayuda.html">Ayuda</a>
+  </nav>
+  <div class="search-bar">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="¿Cómo podemos ayudarte?">
+  </div>
+  <button class="search-btn">Buscar</button>
+  <div class="topbar-icons">
+    <button class="icon-btn">🔔<span class="notif-dot"></span></button>
+    <button class="icon-btn">👤</button>
+    <button class="icon-btn">↪</button>
+  </div>
+</header>
+
+<div class="page">
+
+  <p class="page-title">🍊 Cuenta NBO</p>
+  <p class="page-sub">*9424 · Cuenta de ahorro remunerada · Inversión y ahorro</p>
+
+  <div class="banner">
+    <div>
+      <div class="banner-label">Saldo disponible</div>
+      <div class="banner-amount">20.356,00 €</div>
+      <div class="banner-sub">Rentabilidad acumulada: +612,40 € · TAE: 3,5%</div>
+    </div>
+    <div class="banner-right">
+      <div class="banner-stat">
+        <div class="bs-label">TAE</div>
+        <div class="bs-val">3,5%</div>
+      </div>
+      <div class="banner-stat">
+        <div class="bs-label">Intereses mes</div>
+        <div class="bs-val">+59,37 €</div>
+      </div>
+      <div class="banner-stat">
+        <div class="bs-label">Próximo pago</div>
+        <div class="bs-val">01 jun</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="act-btn primary" onclick="openModal('ingresar')">↙ Ingresar</button>
+    <button class="act-btn" onclick="openModal('retirar')">↗ Retirar</button>
+    <button class="act-btn" onclick="toast('Descargando extracto...')">📄 Extracto</button>
+    <button class="act-btn" onclick="openModal('objetivo')">🎯 Nuevo objetivo</button>
+    <button class="act-btn" onclick="toast('Abriendo configuración...')">⚙️ Configurar</button>
+  </div>
+
+  <div class="three-col">
+    <div class="stat-card">
+      <div class="sc-label">Intereses cobrados (YTD)</div>
+      <div class="sc-val">+612,40 €</div>
+      <div class="sc-sub">Acreditados en 5 mensualidades</div>
+      <span class="sc-badge green">▲ +3,5% TAE</span>
+    </div>
+    <div class="stat-card">
+      <div class="sc-label">Próximos intereses</div>
+      <div class="sc-val">+59,37 €</div>
+      <div class="sc-sub">Estimado el 01/06/2025</div>
+      <span class="sc-badge orange">📅 En 13 días</span>
+    </div>
+    <div class="stat-card">
+      <div class="sc-label">Sin comisiones</div>
+      <div class="sc-val">0,00 €</div>
+      <div class="sc-sub">Ahorro total en comisiones</div>
+      <span class="sc-badge green">✓ Cuenta gratuita</span>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="stat-card">
+      <div class="sc-label">Evolución del saldo (8 meses)</div>
+      <div class="mini-bars" id="bars-cuenta"></div>
+      <div class="mini-labels">
+        <span>Oct</span><span>Nov</span><span>Dic</span><span>Ene</span>
+        <span>Feb</span><span>Mar</span><span>Abr</span><span>May</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-label">Datos de la cuenta</div>
+      <div class="info-row">
+        <span class="info-key">IBAN</span>
+        <span class="info-val">
+          ES12 3456 7890 1234 5678 9424
+          <button class="copy-btn" onclick="copyText('ES1234567890123456789424')">📋</button>
+        </span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">BIC / SWIFT</span>
+        <span class="info-val">NBOBESMMXXX</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Titular</span>
+        <span class="info-val">Nombre Apellido Apellido</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Producto</span>
+        <span class="info-val">Cuenta NBO · *9424</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Apertura</span>
+        <span class="info-val">12 oct 2024</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="objetivo-card">
+    <div class="obj-title">🎯 Mis objetivos de ahorro</div>
+
+    <div class="obj-row">
+      <div>
+        <div class="obj-name">Vacaciones de verano ☀️</div>
+        <div class="obj-meta">Objetivo: 3.000 € · Ahorra: 2.100 €</div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Progreso</span><span>70%</span></div>
+          <div class="progress-bg"><div class="progress-fill" style="width:70%"></div></div>
+        </div>
+      </div>
+      <div class="obj-pct">70%</div>
+    </div>
+
+    <div class="obj-row">
+      <div>
+        <div class="obj-name">Fondo de emergencia 🛡️</div>
+        <div class="obj-meta">Objetivo: 10.000 € · Ahorra: 8.500 €</div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Progreso</span><span>85%</span></div>
+          <div class="progress-bg"><div class="progress-fill" style="width:85%"></div></div>
+        </div>
+      </div>
+      <div class="obj-pct">85%</div>
+    </div>
+
+    <div class="obj-row" style="margin-bottom:0;">
+      <div>
+        <div class="obj-name">Entrada piso 🏠</div>
+        <div class="obj-meta">Objetivo: 50.000 € · Ahorra: 9.756 €</div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Progreso</span><span>20%</span></div>
+          <div class="progress-bg"><div class="progress-fill" style="width:20%"></div></div>
+        </div>
+      </div>
+      <div class="obj-pct">20%</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <span class="panel-title">Movimientos</span>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="panel-action" onclick="toast('Buscando...')">🔍</button>
+        <button class="panel-action" onclick="toast('Descargando...')">⬇</button>
+        <button class="panel-action">Ver todo</button>
+      </div>
+    </div>
+
+    <div style="padding:10px 20px 4px;font-size:11px;font-weight:700;color:var(--gray-text);background:var(--gray-bg);border-bottom:1px solid var(--gray-border);">
+      Jueves, 01 de mayo
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji" style="background:var(--green-pale);">💰</div>
+      <div class="mov-info">
+        <div class="mov-name">INTERESES CUENTA NBO ABR 2025</div>
+        <div class="mov-sub">Intereses remuneración mensual · TAE 3,5%</div>
+      </div>
+      <span class="mov-amount pos">+59,04 €</span>
+    </div>
+
+    <div style="padding:10px 20px 4px;font-size:11px;font-weight:700;color:var(--gray-text);background:var(--gray-bg);border-bottom:1px solid var(--gray-border);">
+      Lunes, 28 de abril
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">↙</div>
+      <div class="mov-info">
+        <div class="mov-name">INGRESO DESDE CUENTA NÓMINA *2914</div>
+        <div class="mov-sub">Traspaso entre cuentas propias</div>
+      </div>
+      <span class="mov-amount pos">+2.000,00 €</span>
+    </div>
+
+    <div style="padding:10px 20px 4px;font-size:11px;font-weight:700;color:var(--gray-text);background:var(--gray-bg);border-bottom:1px solid var(--gray-border);">
+      Martes, 01 de abril
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji" style="background:var(--green-pale);">💰</div>
+      <div class="mov-info">
+        <div class="mov-name">INTERESES CUENTA NBO MAR 2025</div>
+        <div class="mov-sub">Intereses remuneración mensual · TAE 3,5%</div>
+      </div>
+      <span class="mov-amount pos">+55,31 €</span>
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">↗</div>
+      <div class="mov-info">
+        <div class="mov-name">RETIRADA A CUENTA NÓMINA *2914</div>
+        <div class="mov-sub">Traspaso entre cuentas propias</div>
+      </div>
+      <span class="mov-amount neg">−1.500,00 €</span>
+    </div>
+
+    <div style="padding:10px 20px 4px;font-size:11px;font-weight:700;color:var(--gray-text);background:var(--gray-bg);border-bottom:1px solid var(--gray-border);">
+      Sábado, 15 de marzo
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">↙</div>
+      <div class="mov-info">
+        <div class="mov-name">INGRESO DESDE CUENTA NÓMINA *2914</div>
+        <div class="mov-sub">Traspaso entre cuentas propias</div>
+      </div>
+      <span class="mov-amount pos">+3.000,00 €</span>
+    </div>
+
+    <div style="padding:10px 20px 4px;font-size:11px;font-weight:700;color:var(--gray-text);background:var(--gray-bg);border-bottom:1px solid var(--gray-border);">
+      Sábado, 01 de marzo
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji" style="background:var(--green-pale);">💰</div>
+      <div class="mov-info">
+        <div class="mov-name">INTERESES CUENTA NBO FEB 2025</div>
+        <div class="mov-sub">Intereses remuneración mensual · TAE 3,5%</div>
+      </div>
+      <span class="mov-amount pos">+43,71 €</span>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="modal-overlay" id="modal-ingresar">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <div class="modal-head-title">↙ Ingresar en Cuenta NBO</div>
+        <div class="modal-head-sub">Cuenta NBO · *9424</div>
+      </div>
+      <button class="close-btn" onclick="closeModal('ingresar')">✕</button>
+    </div>
+    <div class="field">
+      <label>Desde</label>
+      <select>
+        <option>Cuenta Nómina *2914</option>
+        <option>Cuenta NoCuenta *5534</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Importe (€)</label>
+      <input type="number" placeholder="0,00" min="1">
+    </div>
+    <div class="field">
+      <label>Concepto (opcional)</label>
+      <input type="text" placeholder="Ej: Ahorro mensual">
+    </div>
+    <button class="submit-btn" onclick="closeModal('ingresar');toast('Ingreso realizado correctamente ✓')">Ingresar →</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-retirar">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <div class="modal-head-title">↗ Retirar de Cuenta NBO</div>
+        <div class="modal-head-sub">Cuenta NBO · *9424 · Disponible: 20.356,00 €</div>
+      </div>
+      <button class="close-btn" onclick="closeModal('retirar')">✕</button>
+    </div>
+    <div class="field">
+      <label>Hacia</label>
+      <select>
+        <option>Cuenta Nómina *2914</option>
+        <option>Cuenta NoCuenta *5534</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Importe (€)</label>
+      <input type="number" placeholder="0,00" min="1" max="20356">
+    </div>
+    <div class="field">
+      <label>Concepto (opcional)</label>
+      <input type="text" placeholder="Ej: Uso personal">
+    </div>
+    <button class="submit-btn" onclick="closeModal('retirar');toast('Retirada realizada correctamente ✓')">Retirar →</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-objetivo">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <div class="modal-head-title">🎯 Nuevo objetivo de ahorro</div>
+        <div class="modal-head-sub">Cuenta NBO · *9424</div>
+      </div>
+      <button class="close-btn" onclick="closeModal('objetivo')">✕</button>
+    </div>
+    <div class="field">
+      <label>Nombre del objetivo</label>
+      <input type="text" placeholder="Ej: Vacaciones, Coche, Boda...">
+    </div>
+    <div class="field">
+      <label>Importe objetivo (€)</label>
+      <input type="number" placeholder="0,00" min="1">
+    </div>
+    <div class="field">
+      <label>Fecha límite</label>
+      <input type="date">
+    </div>
+    <div class="field">
+      <label>Emoji</label>
+      <select>
+        <option>☀️ Vacaciones</option>
+        <option>🏠 Vivienda</option>
+        <option>🚗 Vehículo</option>
+        <option>💍 Boda</option>
+        <option>🎓 Estudios</option>
+        <option>🛡️ Emergencia</option>
+        <option>✈️ Viaje</option>
+        <option>🎁 Regalo</option>
+      </select>
+    </div>
+    <button class="submit-btn" onclick="closeModal('objetivo');toast('Objetivo creado correctamente ✓')">Crear objetivo →</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+</body>
+</html>

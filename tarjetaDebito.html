@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/common.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarjeta Débito · NeoBankOnline</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estiloTarjetaDebito.css">
+  <script src="js/tarjetaDebito.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="inicio.html">
+    <div class="logo-icon">🏦</div>
+    NBO
+  </a>
+  <nav class="nav">
+    <a href="inicio.html">Inicio</a>
+    <a href="pagos.html">Pagos</a>
+    <a href="contratar.html">Contratar</a>
+    <a href="ayuda.html">Ayuda</a>
+  </nav>
+  <div class="search-bar">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="¿Cómo podemos ayudarte?">
+  </div>
+  <button class="search-btn">Buscar</button>
+  <div class="topbar-icons">
+    <button class="icon-btn">🔔<span class="notif-dot"></span></button>
+    <button class="icon-btn">👤</button>
+    <button class="icon-btn">↪</button>
+  </div>
+</header>
+
+<div class="page">
+  <h1 class="page-title">Tarjeta Débito</h1>
+
+  <div class="card-stage">
+    <div style="position:relative;">
+      <div class="bank-card">
+        <div class="card-top">
+          <div class="card-logo">🏦 NBO</div>
+          <div class="mastercard-circles">
+            <div class="mc-circle"></div>
+            <div class="mc-circle"></div>
+          </div>
+        </div>
+        <div class="card-type">Débito</div>
+        <div class="card-number">5351 2035 8106 2019</div>
+      </div>
+
+      <div style="position:absolute;top:12px;right:-44px;">
+        <button class="dots-btn" id="dots-btn" onclick="toggleDots(event)">···</button>
+        <div class="dots-dropdown" id="dots-dropdown">
+          <div class="dd-top">
+            <button class="dd-top-btn" onclick="toast('Número copiado al portapapeles 📋')">📋 Copiar número</button>
+            <button class="dd-top-btn" onclick="toast('Compartir número...')">↗ Compartir número</button>
+          </div>
+          <div class="dd-item" onclick="toast('Consultando PIN...')">
+            <span class="dd-icon">❄️</span> PIN
+          </div>
+          <div class="dd-item" onclick="toast('Consultando fecha y CVV...')">
+            <span class="dd-icon">📅</span> Fecha de caducidad y CVV
+          </div>
+          <div class="dd-item" onclick="toast('Abriendo extractos...')">
+            <span class="dd-icon">📄</span> Extractos y certificados
+          </div>
+          <div class="dd-item" onclick="toast('Cargando detalle de tarjeta...')">
+            <span class="dd-icon">💳</span> Acceder al detalle de la tarjeta
+          </div>
+          <div class="dd-item" onclick="toast('Mostrando bloqueadas y canceladas...')">
+            <span class="dd-icon">🚫</span> Ver bloqueadas y canceladas
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="action-btn" onclick="toast('Consultando PIN...')">
+      <div class="action-circle">❄️</div>
+      <span class="action-label">PIN</span>
+    </button>
+    <button class="action-btn" onclick="toast('Tarjeta apagada temporalmente 🔴')">
+      <div class="action-circle">🔴</div>
+      <span class="action-label">Apagar</span>
+    </button>
+    <button class="action-btn" onclick="toast('Abriendo plan de viaje ✈️')">
+      <div class="action-circle">✈️</div>
+      <span class="action-label">Plan de viaje</span>
+    </button>
+    <button class="action-btn" onclick="toast('Abriendo configuración ⚙️')">
+      <div class="action-circle">⚙️</div>
+      <span class="action-label">Configurar</span>
+    </button>
+    <button class="action-btn" onclick="toast('Buscando cajeros cercanos 📍')">
+      <div class="action-circle">🏧</div>
+      <span class="action-label">Sacar dinero</span>
+    </button>
+    <button class="action-btn" onclick="toggleMore()">
+      <div class="action-circle" id="more-circle">···</div>
+      <span class="action-label">Más</span>
+    </button>
+  </div>
+
+  <div class="movimientos-card">
+    <div class="mov-header">
+      <span class="mov-title">Movimientos</span>
+      <div class="mov-icons">
+        <button class="mov-icon-btn" title="Buscar">🔍</button>
+        <button class="mov-icon-btn" title="Descargar">⬇</button>
+      </div>
+    </div>
+
+    <div class="retenidos-row" onclick="toggleRetenidos()">
+      <div class="retenidos-left">
+        <span class="ret-dot"></span>
+        Retenidos (6)
+      </div>
+      <span class="ret-chevron" id="ret-chevron">⌄</span>
+    </div>
+
+    <div class="retenidos-detail" id="retenidos-detail">
+      <div class="ret-item"><span class="ri-name">Amazon Prime</span><span class="ri-amount">−8,99 €</span></div>
+      <div class="ret-item"><span class="ri-name">Spotify</span><span class="ri-amount">−10,99 €</span></div>
+      <div class="ret-item"><span class="ri-name">Parking El Corte Inglés</span><span class="ri-amount">−4,50 €</span></div>
+      <div class="ret-item"><span class="ri-name">Mercadona</span><span class="ri-amount">−67,30 €</span></div>
+      <div class="ret-item"><span class="ri-name">Gasolinera BP</span><span class="ri-amount">−55,00 €</span></div>
+      <div class="ret-item"><span class="ri-name">Peaje AP-6</span><span class="ri-amount">−3,20 €</span></div>
+    </div>
+
+    <div class="date-group">
+      <div class="date-label">Sábado, 09 de mayo</div>
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">💸</div>
+      <div class="mov-info">
+        <div class="mov-name">Revolut***9519* Dublin</div>
+        <div class="mov-sub">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−100,00 €</span>
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">💸</div>
+      <div class="mov-info">
+        <div class="mov-name">Revolut***9519* Dublin</div>
+        <div class="mov-sub">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−30,00 €</span>
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">🛍️</div>
+      <div class="mov-info">
+        <div class="mov-name">BK29428 PRINCIPE VERGARA MADRID</div>
+        <div class="mov-sub">Compras (otros)</div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−9,96 €</span>
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">☕</div>
+      <div class="mov-info">
+        <div class="mov-name">BAR CAFET. LA ESTACIÓN MADRID</div>
+        <div class="mov-sub">Cafeterías y restaurantes</div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−18,50 €</span>
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">🛍️</div>
+      <div class="mov-info">
+        <div class="mov-name">ESTANCO 283 MADRID</div>
+        <div class="mov-sub">Compras (otros)</div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−6,60 €</span>
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">🍔</div>
+      <div class="mov-info">
+        <div class="mov-name">MC DONALDIS SAN ROMUALDO MADRID</div>
+        <div class="mov-sub">Cafeterías y restaurantes</div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−3,71 €</span>
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">🛵</div>
+      <div class="mov-info">
+        <div class="mov-name">FREENOW* DKSLQN 2 MADRID</div>
+        <div class="mov-sub">Taxis y Carsharing</div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−35,81 €</span>
+    </div>
+
+    <div class="date-group" style="margin-top:8px;">
+      <div class="date-label">Viernes, 08 de mayo</div>
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">🛒</div>
+      <div class="mov-info">
+        <div class="mov-name">MERCADONA #4872 MADRID</div>
+        <div class="mov-sub">Supermercados</div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−43,17 €</span>
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">⛽</div>
+      <div class="mov-info">
+        <div class="mov-name">REPSOL CTRA CORUÑA KM 12</div>
+        <div class="mov-sub">Gasolineras</div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−62,00 €</span>
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">🛒</div>
+      <div class="mov-info">
+        <div class="mov-name">DEVOLUCION SEPHORA</div>
+        <div class="mov-sub">Cosméticos</div>
+        <div class="mov-tag" style="color:var(--grey);">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">-250,00 €</span>
+    </div>
+
+    <div class="date-group" style="margin-top:8px;">
+      <div class="date-label">Jueves, 07 de mayo</div>
+    </div>
+
+    <div class="mov-row">
+      <div class="mov-emoji">🎵</div>
+      <div class="mov-info">
+        <div class="mov-name">SPOTIFY SPAIN S.L.</div>
+        <div class="mov-sub">Suscripciones y servicios</div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−10,99 €</span>
+    </div>
+
+    <div class="mov-row" style="border-bottom:none;">
+      <div class="mov-emoji">🏥</div>
+      <div class="mov-info">
+        <div class="mov-name">FARMACIA VELÁZQUEZ MADRID</div>
+        <div class="mov-sub">Salud y farmacias</div>
+        <div class="mov-tag">Liquidado</div>
+      </div>
+      <span class="mov-amount negative">−14,30 €</span>
+    </div>
+
+  </div>
+
+</div>
+
+<div id="toast">✓ Acción completada</div>
+
+</body>
+</html>
